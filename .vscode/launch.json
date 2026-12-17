@@ -1,6 +1,5 @@
 
 {
-  // VS Code debugger configurations for POSAPT Retail Admin UAT
   "version": "0.2.0",
   "configurations": [
     {
@@ -8,7 +7,7 @@
       "type": "chrome",
       "request": "launch",
       "url": "https://uatretailadmin.posapt.au/login",
-      "webRoot": "${workspaceFolder}",
+      "webRoot": "${workspaceFolder}/retail-admin-tests",
       "runtimeArgs": [
         "--start-maximized"
       ]
@@ -17,53 +16,65 @@
       "name": "Playwright: Debug Chrome",
       "type": "node",
       "request": "launch",
-      "program": "${workspaceFolder}/node_modules/@playwright/test/cli.js",
+      "program": "${workspaceFolder}/retail-admin-tests/node_modules/@playwright/test/cli.js",
       "args": [
         "test",
         "--project=desktop-chrome",
         "--debug"
       ],
-      "cwd": "${workspaceFolder}",
+      "cwd": "${workspaceFolder}/retail-admin-tests",
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",
       "skipFiles": [
         "<node_internals>/**"
-      ]
+      ],
+      "env": {
+        "ALLOW_PRODUCT_MUTATIONS": "false",
+        "RUN_PRODUCT_LIFECYCLE": "false"
+      }
     },
     {
       "name": "Playwright: Debug API",
       "type": "node",
       "request": "launch",
-      "program": "${workspaceFolder}/node_modules/@playwright/test/cli.js",
+      "program": "${workspaceFolder}/retail-admin-tests/node_modules/@playwright/test/cli.js",
       "args": [
         "test",
         "--project=api",
         "--debug"
       ],
-      "cwd": "${workspaceFolder}",
+      "cwd": "${workspaceFolder}/retail-admin-tests",
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",
       "skipFiles": [
         "<node_internals>/**"
-      ]
+      ],
+      "env": {
+        "ALLOW_PRODUCT_MUTATIONS": "false",
+        "RUN_PRODUCT_LIFECYCLE": "false"
+      }
     },
     {
       "name": "Playwright: Debug Current Test",
       "type": "node",
       "request": "launch",
-      "program": "${workspaceFolder}/node_modules/@playwright/test/cli.js",
+      "program": "${workspaceFolder}/retail-admin-tests/node_modules/@playwright/test/cli.js",
       "args": [
         "test",
         "--project=desktop-chrome",
         "--debug",
         "${file}"
       ],
-      "cwd": "${workspaceFolder}",
+      "cwd": "${workspaceFolder}/retail-admin-tests",
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",
       "skipFiles": [
         "<node_internals>/**"
-      ]
+      ],
+      "env": {
+        "ALLOW_PRODUCT_MUTATIONS": "false",
+        "RUN_PRODUCT_LIFECYCLE": "false"
+      }
     }
   ]
 }
