@@ -1,0 +1,63 @@
+﻿name: POSAPT Retail Admin - Playwright QA
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  chrome-uat-tests:
+    name: UAT Chrome Tests
+    runs-on: ubuntu-latest
+
+    env:
+      CI: "true"
+      BASE_URL: https://uatretailadmin.posapt.au
+      API_URL: https://uatrposapi.posapt.au
+      ALLOW_PRODUCT_MUTATIONS: "false"
+      RUN_PRODUCT_LIFECYCLE: "false"
+      USER_EMAIL: ${{ secrets.UAT_USER_EMAIL }}
+      USER_PASSWORD: ${{ secrets.UAT_USER_PASSWORD }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chrome
+        run: npx playwright install --with-deps chrome
+
+      - name: Check project
+        run: npm run check
+
+      - name: Discover Chrome tests
+        run: npx playwright test --list --project=desktop-chrome
+
+      - name: Run POSAPT UAT Chrome tests
+        run: npx playwright test --project=desktop-chrome --workers=1
+
+      - name: Upload Playwright HTML report
+        uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: posapt-playwright-report
+          path: playwright-report/
+          retention-days: 30
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: posapt-test-results
+          path: test-results/
+          retention-days: 14

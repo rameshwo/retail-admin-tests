@@ -1,0 +1,735 @@
+[
+  {
+    "route": "/products",
+    "action": "Quick add",
+    "status": "opened_for_inspection",
+    "inspection": {
+      "headings": [
+        "Products",
+        "Quick add product"
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": null,
+          "name": null,
+          "id": "",
+          "label": "",
+          "placeholder": "Search by name, SKU, barcode or item code",
+          "ariaLabel": "Search by name, SKU, barcode or item code",
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": "",
+          "label": "Sort by\nName A–Z\nName Z–A\nPrice, low to high\nPrice, high to low\nNewest first\nOldest first\nCategory\nBrand\nItem code",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "",
+          "options": [
+            {
+              "text": "Name A–Z",
+              "value": ""
+            },
+            {
+              "text": "Name Z–A",
+              "value": "name_desc"
+            },
+            {
+              "text": "Price, low to high",
+              "value": "price"
+            },
+            {
+              "text": "Price, high to low",
+              "value": "price_desc"
+            },
+            {
+              "text": "Newest first",
+              "value": "created_desc"
+            },
+            {
+              "text": "Oldest first",
+              "value": "created"
+            },
+            {
+              "text": "Category",
+              "value": "category"
+            },
+            {
+              "text": "Brand",
+              "value": "brand"
+            },
+            {
+              "text": "Item code",
+              "value": "stylecode"
+            }
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "name": null,
+          "id": "",
+          "label": "",
+          "placeholder": null,
+          "ariaLabel": "Select every product on this page",
+          "required": false,
+          "disabled": false,
+          "value": "on"
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":r1:",
+          "label": "Product name",
+          "placeholder": "For example Penfolds Shiraz 750 mL",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r2:",
+          "label": "Category",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "",
+          "options": [
+            {
+              "text": "Choose…",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r3:",
+          "label": "Brand",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "",
+          "options": [
+            {
+              "text": "No brand",
+              "value": ""
+            },
+            {
+              "text": "New brand…",
+              "value": "new"
+            }
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "type": "number",
+          "name": null,
+          "id": ":r4:",
+          "label": "Till price incl. GST",
+          "placeholder": "0.00",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "type": "number",
+          "name": null,
+          "id": ":r5:",
+          "label": "Till price excl. GST",
+          "placeholder": "0.00",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r6:",
+          "label": "GST",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "dc7cd89c-0251-41a3-9ed5-cb472905c245",
+          "options": [
+            {
+              "text": "Select gst",
+              "value": ""
+            },
+            {
+              "text": "GST 10%",
+              "value": "dc7cd89c-0251-41a3-9ed5-cb472905c245"
+            },
+            {
+              "text": "GST-free",
+              "value": "8ce0d623-4ea6-4b5a-8067-b1c4ca4f12dc"
+            }
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "type": "number",
+          "name": null,
+          "id": ":r7:",
+          "label": "Unit cost (ex GST)",
+          "placeholder": "Optional",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "name": null,
+          "id": "",
+          "label": "Use the till price online",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "on"
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r8:",
+          "label": "Selling unit",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "d8fc21ee-1b56-4d72-9746-3ec8066aac09",
+          "options": [
+            {
+              "text": "Select selling unit",
+              "value": ""
+            },
+            {
+              "text": "Each (ea)",
+              "value": "d8fc21ee-1b56-4d72-9746-3ec8066aac09"
+            },
+            {
+              "text": "Pair (pr)",
+              "value": "ce4451e0-1492-43ab-b453-4ceea62d974e"
+            },
+            {
+              "text": "Dozen (doz)",
+              "value": "e78e9a0c-cd8d-4db3-84ac-468be4119c5d"
+            },
+            {
+              "text": "Sheet (sht)",
+              "value": "0290f916-4167-43b9-b234-82ad393b7a1c"
+            },
+            {
+              "text": "Gram (g)",
+              "value": "96d73b32-9500-4f93-a943-dab1386f6c3c"
+            },
+            {
+              "text": "Kilogram (kg)",
+              "value": "417540ba-2ebe-4c76-9ebb-6fad4bcd314b"
+            },
+            {
+              "text": "Millilitre (mL)",
+              "value": "38620932-57ef-4a4f-9a91-5aec5fc761d6"
+            },
+            {
+              "text": "Litre (L)",
+              "value": "60d35a06-16ff-49a2-89ee-bf5947663813"
+            },
+            {
+              "text": "Centimetre (cm)",
+              "value": "4a25d355-65c0-40dd-bf22-ff507cfe119a"
+            },
+            {
+              "text": "Metre (m)",
+              "value": "c643bbda-a28a-42ba-a51a-a61d32c86a55"
+            }
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":r9:",
+          "label": "SKU",
+          "placeholder": "Made for you",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":ra:",
+          "label": "Barcode",
+          "placeholder": "Scan or type",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "type": "number",
+          "name": null,
+          "id": ":rb:",
+          "label": "Pack size",
+          "placeholder": "Optional, such as 500",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":rc:",
+          "label": "Pack size unit",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "",
+          "options": [
+            {
+              "text": "Not set",
+              "value": ""
+            },
+            {
+              "text": "Each (ea)",
+              "value": "d8fc21ee-1b56-4d72-9746-3ec8066aac09"
+            },
+            {
+              "text": "Pair (pr)",
+              "value": "ce4451e0-1492-43ab-b453-4ceea62d974e"
+            },
+            {
+              "text": "Dozen (doz)",
+              "value": "e78e9a0c-cd8d-4db3-84ac-468be4119c5d"
+            },
+            {
+              "text": "Sheet (sht)",
+              "value": "0290f916-4167-43b9-b234-82ad393b7a1c"
+            },
+            {
+              "text": "Gram (g)",
+              "value": "96d73b32-9500-4f93-a943-dab1386f6c3c"
+            },
+            {
+              "text": "Kilogram (kg)",
+              "value": "417540ba-2ebe-4c76-9ebb-6fad4bcd314b"
+            },
+            {
+              "text": "Millilitre (mL)",
+              "value": "38620932-57ef-4a4f-9a91-5aec5fc761d6"
+            },
+            {
+              "text": "Litre (L)",
+              "value": "60d35a06-16ff-49a2-89ee-bf5947663813"
+            },
+            {
+              "text": "Centimetre (cm)",
+              "value": "4a25d355-65c0-40dd-bf22-ff507cfe119a"
+            },
+            {
+              "text": "Metre (m)",
+              "value": "c643bbda-a28a-42ba-a51a-a61d32c86a55"
+            }
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "type": "number",
+          "name": null,
+          "id": ":rd:",
+          "label": "Quantity on hand (ea)",
+          "placeholder": "Optional",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":re:",
+          "label": "Store",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "7b679ca5-efdf-4d83-999d-9f4d5f92da8c",
+          "options": [
+            {
+              "text": "Select store",
+              "value": ""
+            },
+            {
+              "text": "Melbourn",
+              "value": "7b679ca5-efdf-4d83-999d-9f4d5f92da8c"
+            }
+          ]
+        }
+      ],
+      "buttons": [
+        "SM Shukla Marts and Grocery Stores",
+        "Logout",
+        "Products",
+        "Categories",
+        "Brands",
+        "Missing details",
+        "Export",
+        "Import",
+        "Add with AI",
+        "Quick add",
+        "Add product",
+        "Filters",
+        "Product ↑",
+        "Close",
+        "Close",
+        "i",
+        "Continue to full product",
+        "Save and add another",
+        "Save product"
+      ],
+      "dialogs": [
+        "Quick add product\n\nOnly the essentials. Prices include tax. Everything else can be added later on the full product.\n\nClose\nProduct name\nCategory\nChoose…\nBrand\nNo brand\nNew brand…\n\nPrice\n\nTill price incl. GST\nTill price excl. GST\nGST\nSelect gst\nGST 10%\nGST-free\nUnit cost (ex GST)\n\nWhat you pay for one. Used for margin and stock value.\n\nUse the till price online\n\nHow it is sold and scanned\n\nSelling unit\ni\nSelect selling unit\nEach (ea)\nPair (pr)\nDozen (doz)\nSheet (sht)\nGram (g)\nKilogram (kg)\nMillilitre (mL)\nLitre (L)\nCentimetre (cm)\nMetre (m)\nSKU\n\nLeave empty for the next number.\n\nBarcode\nPack size\n\nFor the unit price on shelf labels.\n\nPack size unit\nNot set\nEach (ea)\nPair (pr)\nDozen (doz)\nSheet (sht)\nGram (g)\nKilogram (kg)\nMillilitre (mL)\nLitre (L)\nCentimetre (cm)\nMetre (m)\n\nOpening stock\n\nQuantity on hand (ea)\nStore\nSelect store\nMelbourn\nContinue to full product\nSave and add another\nSave product"
+      ]
+    }
+  },
+  {
+    "route": "/products",
+    "action": "Add product",
+    "status": "opened_for_inspection",
+    "inspection": {
+      "headings": [
+        "Add product"
+      ],
+      "fields": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":r1:",
+          "label": "Name",
+          "placeholder": "Product name",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "TEXTAREA",
+          "type": null,
+          "name": null,
+          "id": ":r2:",
+          "label": "Description",
+          "placeholder": "Describe this product",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":r3:",
+          "label": "Item code",
+          "placeholder": "Item code",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r4:",
+          "label": "Type",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "standard",
+          "options": [
+            {
+              "text": "Select a type",
+              "value": ""
+            },
+            {
+              "text": "Standard",
+              "value": "standard"
+            },
+            {
+              "text": "Variant",
+              "value": "variant"
+            },
+            {
+              "text": "Composite",
+              "value": "composite"
+            }
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r5:",
+          "label": "Status",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "active",
+          "options": [
+            {
+              "text": "Select status",
+              "value": ""
+            },
+            {
+              "text": "Draft",
+              "value": "draft"
+            },
+            {
+              "text": "Active",
+              "value": "active"
+            },
+            {
+              "text": "Discontinued",
+              "value": "discontinued"
+            },
+            {
+              "text": "Archived",
+              "value": "archived"
+            }
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r6:",
+          "label": "Item type",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "standard",
+          "options": [
+            {
+              "text": "Select item type",
+              "value": ""
+            },
+            {
+              "text": "Standard item",
+              "value": "standard"
+            },
+            {
+              "text": "Bundle / kit",
+              "value": "bundle_kit"
+            },
+            {
+              "text": "Service",
+              "value": "service"
+            },
+            {
+              "text": "Gift card",
+              "value": "gift_card"
+            }
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r7:",
+          "label": "Category",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "",
+          "options": [
+            {
+              "text": "Select a category",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "tag": "SELECT",
+          "type": null,
+          "name": null,
+          "id": ":r8:",
+          "label": "Brand",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "",
+          "options": [
+            {
+              "text": "No brand",
+              "value": ""
+            }
+          ]
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":r9:",
+          "label": "Web address",
+          "placeholder": "everyday-candle",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":ra:",
+          "label": "Collection",
+          "placeholder": "Collection or range",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":rb:",
+          "label": "Video address",
+          "placeholder": "https://",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "name": null,
+          "id": "",
+          "label": "Track stock",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "on"
+        },
+        {
+          "tag": "INPUT",
+          "type": "checkbox",
+          "name": null,
+          "id": "",
+          "label": "Allow negative stock",
+          "placeholder": null,
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": "on"
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "name": null,
+          "id": ":rc:",
+          "label": "Tag",
+          "placeholder": "Tag",
+          "ariaLabel": null,
+          "required": false,
+          "disabled": false,
+          "value": ""
+        }
+      ],
+      "buttons": [
+        "SM Shukla Marts and Grocery Stores",
+        "Logout",
+        "Cancel",
+        "Save",
+        "Details",
+        "Locations",
+        "Item",
+        "Price",
+        "Cost & suppliers",
+        "Stock",
+        "Industry details",
+        "Batch & traceability",
+        "Online & shipping",
+        "Governance",
+        "i",
+        "i",
+        "i",
+        "i",
+        "i",
+        "i",
+        "i",
+        "i",
+        "Add tag",
+        "Upload pictures",
+        "Add picture link"
+      ],
+      "dialogs": []
+    }
+  },
+  {
+    "route": "/suppliers",
+    "action": "Add supplier",
+    "status": "opened_for_inspection",
+    "inspection": {
+      "headings": [],
+      "fields": [],
+      "buttons": [
+        "SM Shukla Marts and Grocery Stores",
+        "Logout"
+      ],
+      "dialogs": []
+    }
+  },
+  {
+    "route": "/customers",
+    "action": "Add customer",
+    "status": "opened_for_inspection",
+    "inspection": {
+      "headings": [],
+      "fields": [],
+      "buttons": [
+        "SM Shukla Marts and Grocery Stores",
+        "Logout"
+      ],
+      "dialogs": []
+    }
+  }
+]

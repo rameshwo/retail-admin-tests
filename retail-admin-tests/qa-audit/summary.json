@@ -1,0 +1,66 @@
+﻿{
+    "ProjectPath":  "D:\\retail-admin-tests\\retail-admin-tests",
+    "FileCount":  205,
+    "SameNameGroups":  3,
+    "ExactDuplicateGroups":  20,
+    "AuthCoverage":  [
+                         {
+                             "Coverage":  "LoginPositive",
+                             "Found":  true,
+                             "MatchingFiles":  "D:\\retail-admin-tests\\retail-admin-tests\\tests\\auth.setup.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\auth.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\registration.ui.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\auth.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\registration.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\registration.flow.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tools\\auth-manual.js"
+                         },
+                         {
+                             "Coverage":  "LoginNegativeEmail",
+                             "Found":  true,
+                             "MatchingFiles":  "D:\\retail-admin-tests\\retail-admin-tests\\tests\\auth.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\registration.ui.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\auth.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\registration.api.spec.ts"
+                         },
+                         {
+                             "Coverage":  "LoginNegativePassword",
+                             "Found":  true,
+                             "MatchingFiles":  "D:\\retail-admin-tests\\retail-admin-tests\\tests\\auth.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\auth.api.spec.ts"
+                         },
+                         {
+                             "Coverage":  "RegistrationPositive",
+                             "Found":  true,
+                             "MatchingFiles":  "D:\\retail-admin-tests\\retail-admin-tests\\tests\\registration.ui.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\registration.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\registration.flow.api.spec.ts"
+                         },
+                         {
+                             "Coverage":  "RegistrationEmailNegative",
+                             "Found":  true,
+                             "MatchingFiles":  "D:\\retail-admin-tests\\retail-admin-tests\\tests\\auth.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\registration.ui.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\auth.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\registration.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\registration.flow.api.spec.ts"
+                         },
+                         {
+                             "Coverage":  "RegistrationPasswordNegative",
+                             "Found":  true,
+                             "MatchingFiles":  "D:\\retail-admin-tests\\retail-admin-tests\\tests\\registration.ui.spec.ts"
+                         },
+                         {
+                             "Coverage":  "PasswordConfirmation",
+                             "Found":  true,
+                             "MatchingFiles":  "D:\\retail-admin-tests\\retail-admin-tests\\tests\\registration.ui.spec.ts"
+                         },
+                         {
+                             "Coverage":  "OTP",
+                             "Found":  true,
+                             "MatchingFiles":  "D:\\retail-admin-tests\\retail-admin-tests\\tests\\auth.setup.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\auth.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tests\\api\\registration.flow.api.spec.ts; D:\\retail-admin-tests\\retail-admin-tests\\tools\\auth-manual.js"
+                         }
+                     ],
+    "RecordingConfig":  [
+                            {
+                                "Setting":  "Video",
+                                "Detected":  true
+                            },
+                            {
+                                "Setting":  "Screenshot",
+                                "Detected":  true
+                            },
+                            {
+                                "Setting":  "Trace",
+                                "Detected":  true
+                            },
+                            {
+                                "Setting":  "HTML reporter",
+                                "Detected":  true
+                            }
+                        ]
+}

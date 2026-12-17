@@ -1,0 +1,179 @@
+﻿import { test, expect } from '@playwright/test';
+
+test.describe('Playwright browser context isolation', () => {
+
+  test('each test receives an isolated browser context', async ({
+    page,
+    context,
+  }) => {
+    await page.goto('about:blank');
+
+    await page.evaluate(() => {
+      localStorage.setItem('qa-test', 'first-test');
+      sessionStorage.setItem('qa-session', 'first-test');
+    });
+
+    const values = await page.evaluate(() => ({
+      local: localStorage.getItem('qa-test'),
+      session: sessionStorage.getItem('qa-session'),
+    }));
+
+    expect(values.local).toBe('first-test');
+    expect(values.session).toBe('first-test');
+
+    expect(context.pages()).toContain(page);
+  });
+
+  test('new browser context starts with clean storage', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    try {
+      await page.goto('about:blank');
+
+      const values = await page.evaluate(() => ({
+        local: localStorage.length,
+        session: sessionStorage.length,
+      }));
+
+      expect(values.local).toBe(0);
+      expect(values.session).toBe(0);
+    } finally {
+      await context.close();
+    }
+  });
+
+  test('cookies are isolated between browser contexts', async ({
+    browser,
+  }) => {
+    const contextA = await browser.newContext();
+    const contextB = await browser.newContext();
+
+    try {
+      const pageA = await contextA.newPage();
+      const pageB = await contextB.newPage();
+
+      await pageA.goto('about:blank');
+      await pageB.goto('about:blank');
+
+      await contextA.addCookies([{
+        name: 'qa-isolation',
+        value: 'context-a',
+        url: 'https://example.test',
+      }]);
+
+      const cookiesA = await contextA.cookies(
+        'https://example.test'
+      );
+
+      const cookiesB = await contextB.cookies(
+        'https://example.test'
+      );
+
+      expect(cookiesA.some(
+        cookie => cookie.name === 'qa-isolation'
+      )).toBeTruthy();
+
+      expect(cookiesB.some(
+        cookie => cookie.name === 'qa-isolation'
+      )).toBeFalsy();
+    } finally {
+      await contextA.close();
+      await contextB.close();
+    }
+  });
+
+  test('multiple contexts maintain independent page state', async ({
+    browser,
+  }) => {
+    const adminContext = await browser.newContext();
+    const userContext = await browser.newContext();
+
+    try {
+      const adminPage = await adminContext.newPage();
+      const userPage = await userContext.newPage();
+
+      await adminPage.goto('about:blank');
+      await userPage.goto('about:blank');
+
+      await adminPage.evaluate(() => {
+        localStorage.setItem('role', 'admin');
+      });
+
+      await userPage.evaluate(() => {
+        localStorage.setItem('role', 'user');
+      });
+
+      const adminRole = await adminPage.evaluate(
+        () => localStorage.getItem('role')
+      );
+
+      const userRole = await userPage.evaluate(
+        () => localStorage.getItem('role')
+      );
+
+      expect(adminRole).toBe('admin');
+      expect(userRole).toBe('user');
+    } finally {
+      await adminContext.close();
+      await userContext.close();
+    }
+  });
+
+  test('context permissions are independently configured', async ({
+    browser,
+  }) => {
+    const contextA = await browser.newContext({
+      permissions: ['geolocation'],
+    });
+
+    const contextB = await browser.newContext();
+
+    try {
+      const pageA = await contextA.newPage();
+      const pageB = await contextB.newPage();
+
+      await contextA.route('https://permissions.test/**', route =>
+        route.fulfill({
+          status: 200,
+          contentType: 'text/html',
+          body: '<h1>Permission test</h1>',
+        })
+      );
+
+      await contextB.route('https://permissions.test/**', route =>
+        route.fulfill({
+          status: 200,
+          contentType: 'text/html',
+          body: '<h1>Permission test</h1>',
+        })
+      );
+
+      await pageA.goto('https://permissions.test/');
+      await pageB.goto('https://permissions.test/');
+
+      const permissionA = await pageA.evaluate(async () =>
+        (await navigator.permissions.query({
+          name: 'geolocation',
+        })).state
+      );
+
+      const permissionB = await pageB.evaluate(async () =>
+        (await navigator.permissions.query({
+          name: 'geolocation',
+        })).state
+      );
+
+      expect(permissionA).toBe('granted');
+      expect(permissionB).toBe('prompt');
+    } finally {
+      await contextA.close();
+      await contextB.close();
+    }
+  });
+
+});
+
+

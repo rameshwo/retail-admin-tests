@@ -1,0 +1,9 @@
+node_modules
+.env
+.auth
+modules.json
+test-results
+playwright-report
+api-endpoints.json
+api-probe.json
+module-report.json

@@ -1,0 +1,82 @@
+import { test, expect } from '@playwright/test';
+
+test.use({
+  storageState: '.auth/user.json'
+});
+
+test('test', async ({ page }) => {
+  await page.goto('https://uatretailadmin.posapt.au/login');
+  await page.getByRole('textbox', { name: 'Email' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).fill('higofi5444@kosave.com');
+  await page.getByRole('textbox', { name: 'Password' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).fill('Test@123');
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('button', { name: 'Use a different account' }).click();
+  await page.getByRole('textbox', { name: 'Email' }).click({
+    clickCount: 3
+  });
+  await page.getByRole('textbox', { name: 'Email' }).fill('basinpandey2011@gmail.com');
+  await page.getByRole('button', { name: 'Show' }).click();
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.getByRole('link', { name: 'Sales', exact: true }).click();
+  await page.getByRole('link', { name: 'Products' }).click();
+  await page.getByRole('button', { name: 'Add product' }).click();
+  await page.getByRole('tab', { name: 'Locations' }).click();
+  await page.getByRole('tab', { name: 'Item' }).click();
+  await page.getByRole('tab', { name: 'Price' }).click();
+  await page.getByRole('tab', { name: 'Cost & suppliers' }).click();
+  await page.getByRole('tab', { name: 'Stock' }).click();
+  await page.getByRole('tab', { name: 'Industry details' }).click();
+  await page.getByRole('tab', { name: 'Batch & traceability' }).click();
+  await page.getByRole('tab', { name: 'Online & shipping' }).click();
+  await page.getByRole('link', { name: 'Inventory' }).click();
+  await page.getByRole('button', { name: 'New adjustment' }).click();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('tab', { name: 'Stock history' }).click();
+  await page.getByRole('tab', { name: 'Transfers' }).click();
+  await page.getByRole('tab', { name: 'Stocktakes' }).click();
+  await page.getByRole('tab', { name: 'Recalls' }).click();
+  await page.getByRole('tab', { name: 'Replenishment' }).click();
+  await page.getByRole('tab', { name: 'Stock levels' }).click();
+  await page.getByRole('link', { name: 'Labels & barcodes' }).click();
+  await page.getByRole('tab', { name: 'Print history' }).click();
+  await page.getByRole('tab', { name: 'Create labels' }).click();
+  await page.getByRole('link', { name: 'Bulk sales price change' }).click();
+  await page.getByRole('button', { name: 'New price change' }).click();
+  await page.getByRole('link', { name: 'Labels & barcodes' }).click();
+  await page.getByRole('tab', { name: 'Print history' }).click();
+  await page.getByRole('link', { name: 'Suppliers' }).click();
+  await page.getByRole('button', { name: 'Add supplier' }).click();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('tab', { name: 'Purchase orders' }).click();
+  await page.getByRole('button', { name: 'New purchase order' }).click();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('tab', { name: 'Deliveries' }).click();
+  await page.getByRole('button', { name: 'Receive without an order' }).click();
+  await page.getByRole('button', { name: 'Post to stock' }).click();
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Post to stock' }).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('link', { name: '‹ Deliveries' }).click();
+  await page.getByRole('tab', { name: 'Invoices' }).click();
+  await page.getByRole('button', { name: 'Enter invoice' }).click();
+  await page.getByRole('button', { name: 'Enter invoice' }).click();
+  await page.getByRole('link', { name: '‹ Invoices' }).click();
+  await page.getByRole('tab', { name: 'Credit notes' }).click();
+  await page.getByRole('link', { name: 'Customers' }).click();
+  await page.getByRole('button', { name: 'Edit' }).click();
+  await page.getByRole('button', { name: 'Cancel' }).click();
+  await page.getByRole('tab', { name: 'Customer groups' }).click();
+  await page.getByRole('tab', { name: 'On account' }).click();
+  await page.getByRole('link', { name: 'Reports' }).click();
+  await page.getByRole('link', { name: 'Promotions' }).click();
+  await page.getByRole('link', { name: 'Loyalty & gift cards' }).click();
+  await page.getByRole('link', { name: 'Head office' }).click();
+  await page.getByRole('link', { name: 'Integrations' }).click();
+  await page.getByRole('link', { name: 'Payroll' }).click();
+  await page.getByRole('link', { name: 'Migration' }).click();
+  await page.getByRole('link', { name: 'Settings' }).click();
+  await page.getByRole('link', { name: 'Staff', exact: true }).click();
+});
