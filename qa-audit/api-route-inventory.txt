@@ -1,0 +1,292 @@
+﻿D:\retail-admin-tests\retail-admin-tests\api-probe.json:2: "/api/product": 200,
+D:\retail-admin-tests\retail-admin-tests\api-probe.json:3: "/api/account/me": 200
+D:\retail-admin-tests\retail-admin-tests\module-report.json:109: "apiPath": "/api/location",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:114: "apiPath": "/api/location-group",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:119: "apiPath": "/api/role",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:124: "apiPath": "/api/staff",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:14: "apiPath": "/api/category",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:19: "apiPath": "/api/brand",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:24: "apiPath": "/api/supplier",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:29: "apiPath": "/api/customer",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:34: "apiPath": "/api/customer-account",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:39: "apiPath": "/api/stock-adjustment",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:44: "apiPath": "/api/purchase-order",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:49: "apiPath": "/api/price-change",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:54: "apiPath": "/api/promotion",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:59: "apiPath": "/api/gift-card",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:64: "apiPath": "/api/loyalty/program",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:69: "apiPath": "/api/store-credit",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:89: "apiPath": "/api/employee",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:9: "apiPath": "/api/product?page=1&pageSize=5",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:94: "apiPath": "/api/metal-price",
+D:\retail-admin-tests\retail-admin-tests\module-report.json:99: "apiPath": "/api/recall",
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:10: const r = await s.ctx.get('/api/account/me');
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:100: ['/api/form-data/purchasing', 'purchasing form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:101: ['/api/supplier-invoice/summary', 'supplier invoice summary'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:110: ['/api/supplier', 'suppliers'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:111: ['/api/purchase-order', 'purchase orders'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:112: ['/api/goods-receipt', 'goods receipts'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:113: ['/api/supplier-invoice', 'supplier invoices'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:23: const r = await s.ctx.get('/api/stock-adjustment?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:33: const r = await s.ctx.get('/api/form-data/stock-adjustment');
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:44: const r = await s.ctx.get('/api/stock-adjustment?page=-1&pageSize=0');
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:57: ['/api/supplier?page=1&pageSize=10', 'Suppliers'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:58: ['/api/purchase-order?page=1&pageSize=10', 'Purchase orders'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:59: ['/api/goods-receipt?page=1&pageSize=10', 'Goods receipts'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:60: ['/api/supplier-invoice?page=1&pageSize=10', 'Supplier invoices'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:77: const r = await s.ctx.get('/api/form-data/purchasing');
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:86: const r = await s.ctx.get('/api/supplier-invoice/summary');
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:96: ['/api/supplier?page=1&pageSize=10', 'suppliers'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:97: ['/api/purchase-order?page=1&pageSize=10', 'purchase orders'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:98: ['/api/goods-receipt?page=1&pageSize=10', 'goods receipts'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts:99: ['/api/supplier-invoice?page=1&pageSize=10', 'supplier invoices'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-helpers.ts:33: return ctx.post('/api/account/login', { data });
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-helpers.ts:59: const res = await ctx.get('/api/account/me');
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts:21: { name: 'Brands', path: '/api/brand', alt: ['/api/brands'], viewPermission: 'brand.view', managePermission: 'brand.manage',
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts:23: { name: 'Categories', path: '/api/category', alt: ['/api/categories'], viewPermission: 'category.view', managePermission: 'category.manage',
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts:25: { name: 'Customers', path: '/api/customer', alt: ['/api/customers'], viewPermission: 'customer.view', managePermission: 'customer.manage',
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts:28: { name: 'Suppliers', path: '/api/supplier', alt: ['/api/suppliers'], viewPermission: 'supplier.view', managePermission: 'supplier.manage',
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts:30: { name: 'Promotions', path: '/api/promotion', alt: ['/api/promotions'], viewPermission: 'promotion.view', managePermission: 'promotion.manage',
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts:32: { name: 'Roles', path: '/api/role', alt: ['/api/roles'], viewPermission: 'role.view', managePermission: 'role.manage',
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts:34: { name: 'Users', path: '/api/user', alt: ['/api/users'], viewPermission: 'user.view', managePermission: 'user.manage',
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts:8: path: string;               // collection endpoint, e.g. /api/brand
+D:\retail-admin-tests\retail-admin-tests\tests\api\auth.api.spec.ts:61: const res = await anon.post('/api/account/login', { data: body });
+D:\retail-admin-tests\retail-admin-tests\tests\api\auth.api.spec.ts:80: const res = await s.anon.get('/api/product?page=1&pageSize=5');
+D:\retail-admin-tests\retail-admin-tests\tests\api\auth.api.spec.ts:82: if (res.status() === 404) test.info().annotations.push({ type: 'note', description: '/api/product?page=1&pageSize=5 not found - check path' });
+D:\retail-admin-tests\retail-admin-tests\tests\api\auth.api.spec.ts:87: const res = await s.anon.get('/api/product?page=1&pageSize=5', { headers: { Authorization: `Bearer ${bad}` } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\auth.api.spec.ts:92: const res = await s.anon.get('/api/product?page=1&pageSize=5', { headers: { Authorization: 'Bearer not.a.token' } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:101: const data = await expectJson200('/api/form-data/gift-card');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:107: const data = await expectJson200('/api/gift-card?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:115: const data = await expectJson200('/api/gift-card/summary');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:123: const response = await s.ctx.get('/api/gift-card?page=-1&pageSize=0');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:130: ['/api/customer?page=1&pageSize=10', 'customer list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:131: ['/api/form-data/customer', 'customer form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:132: ['/api/form-data/loyalty', 'loyalty form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:133: ['/api/loyalty/overview', 'loyalty overview'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:134: ['/api/loyalty/program', 'loyalty program'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:135: ['/api/loyalty-member?page=1&pageSize=10', 'loyalty member list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:136: ['/api/form-data/gift-card', 'gift card form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:137: ['/api/gift-card?page=1&pageSize=10', 'gift card list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:138: ['/api/gift-card/summary', 'gift card summary'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:24: const body = await expectJson200('/api/customer?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:33: const response = await s.ctx.get('/api/customer?page=1&pageSize=10&search=qa-no-match-unique');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:44: const data = await expectJson200('/api/form-data/customer');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:57: const response = await s.ctx.get('/api/customer?page=-1&pageSize=0');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:65: const data = await expectJson200('/api/form-data/loyalty');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:71: const data = await expectJson200('/api/loyalty/overview');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:79: const data = await expectJson200('/api/loyalty/program');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:85: const data = await expectJson200('/api/loyalty-member?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts:93: const response = await s.ctx.get('/api/loyalty-member?page=-1&pageSize=0');
+D:\retail-admin-tests\retail-admin-tests\tests\api\discover.api.spec.ts:5: const SWAGGER_PATHS = ['/swagger/v1/swagger.json', '/swagger/swagger.json', '/openapi.json', '/api/swagger.json', '/swagger/index.html'];
+D:\retail-admin-tests\retail-admin-tests\tests\api\form-data.api.spec.ts:16: test.describe('GET /api/form-data/product', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\form-data.api.spec.ts:25: const res = await s.anon.get('/api/form-data/product');
+D:\retail-admin-tests\retail-admin-tests\tests\api\form-data.api.spec.ts:8: const res = await s.ctx.get('/api/form-data/product');
+D:\retail-admin-tests\retail-admin-tests\tests\api\label-price-change.api.spec.ts:11: s.ctx.get('/api/form-data/label'),
+D:\retail-admin-tests\retail-admin-tests\tests\api\label-price-change.api.spec.ts:12: s.ctx.get('/api/form-data/price-change'),
+D:\retail-admin-tests\retail-admin-tests\tests\api\label-price-change.api.spec.ts:59: const r = await s.anon.get('/api/form-data/label');
+D:\retail-admin-tests\retail-admin-tests\tests\api\label-price-change.api.spec.ts:83: const r = await s.ctx.get('/api/price-change?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\label-price-change.api.spec.ts:94: const r = await s.anon.get('/api/form-data/price-change');
+D:\retail-admin-tests\retail-admin-tests\tests\api\label-price-change.api.spec.ts:99: const r = await s.ctx.get('/api/price-change?page=-1&pageSize=0');
+D:\retail-admin-tests\retail-admin-tests\tests\api\missing-detail.api.spec.ts:11: const res = await s.ctx.get('/api/missing-detail/summary');
+D:\retail-admin-tests\retail-admin-tests\tests\api\missing-detail.api.spec.ts:14: form = await (await s.ctx.get('/api/form-data/product')).json();
+D:\retail-admin-tests\retail-admin-tests\tests\api\missing-detail.api.spec.ts:17: const b = await (await s.ctx.get(`/api/product?page=${p}&pageSize=100`)).json();
+D:\retail-admin-tests\retail-admin-tests\tests\api\missing-detail.api.spec.ts:25: test.describe('GET /api/missing-detail/summary', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\missing-detail.api.spec.ts:52: const b = await (await s.ctx.get('/api/product?page=1&pageSize=1')).json();
+D:\retail-admin-tests\retail-admin-tests\tests\api\missing-detail.api.spec.ts:87: const res = await s.anon.get('/api/missing-detail/summary');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts:59: // /api/product?page=1&pageSize=5). Use the collection URL so duplicate
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:108: const data = await getJson('/api/settings/item-field');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:124: const data = await getJson('/api/form-data/settings');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:133: const units = await getJson('/api/settings/unit');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:155: const areas = await getJson(`/api/settings/stock-area?locationId=${encodeURIComponent(locationId)}`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:164: const data = await getJson('/api/settings/tax');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:180: const data = await getJson('/api/settings/tax');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:191: const groups = await getJson('/api/settings/reporting-group');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:197: for (const path of ['/api/settings/service-charge', '/api/settings/refund-reason']) {
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:205: const data = await getJson('/api/settings/order-type');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:219: const data = await getJson('/api/form-data/device');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:229: getJson('/api/device/register?page=1&pageSize=10'),
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:230: getJson(`/api/device/register?page=1&pageSize=10&locationId=${encodeURIComponent(locationId)}`),
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:238: ['/api/device/pos-device?page=1&pageSize=10', 'POS device'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:239: ['/api/device/printer?page=1&pageSize=10', 'printer'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:240: ['/api/receipt-template?page=1&pageSize=10', 'receipt template'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:25: const data = await getJson('/api/form-data/payroll');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:251: ['/api/form-data/payroll', 'payroll form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:252: ['/api/employee?page=1&pageSize=10&isActive=true', 'employee list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:253: ['/api/roster-shift?weekStart=2026-12-14', 'roster'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:254: ['/api/time-entry?page=1&pageSize=10', 'time entries'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:255: ['/api/time-entry/summary', 'time-entry summary'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:256: ['/api/staff?page=1&pageSize=10', 'staff'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:257: ['/api/role?page=1&pageSize=10', 'roles'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:258: ['/api/settings/item-field', 'item-field settings'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:259: ['/api/form-data/settings', 'general settings form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:260: ['/api/settings/unit', 'units'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:261: ['/api/settings/tax', 'tax settings'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:262: ['/api/settings/stock-area?locationId=invalid', 'stock areas'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:263: ['/api/settings/reporting-group', 'reporting groups'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:264: ['/api/settings/service-charge', 'service-charge settings'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:265: ['/api/settings/order-type', 'order-type settings'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:266: ['/api/settings/refund-reason', 'refund-reason settings'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:267: ['/api/device/register?page=1&pageSize=10', 'registers'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:268: ['/api/device/pos-device?page=1&pageSize=10', 'POS devices'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:269: ['/api/device/printer?page=1&pageSize=10', 'printers'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:270: ['/api/receipt-template?page=1&pageSize=10', 'receipt templates'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:271: ['/api/form-data/device', 'device form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:282: ['/api/employee', 'employees'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:283: ['/api/time-entry', 'time entries'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:284: ['/api/staff', 'staff'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:285: ['/api/role', 'roles'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:286: ['/api/device/register', 'registers'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:287: ['/api/device/pos-device', 'POS devices'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:288: ['/api/device/printer', 'printers'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:289: ['/api/receipt-template', 'receipt templates'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:39: const data = await getJson('/api/form-data/payroll');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:51: const data = await getJson('/api/employee?page=1&pageSize=10&isActive=true');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:57: const data = await getJson('/api/roster-shift?weekStart=2026-12-14');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:71: getJson('/api/time-entry?page=1&pageSize=10'),
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:72: getJson('/api/time-entry/summary'),
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:84: const data = await getJson('/api/staff?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts:94: const data = await getJson('/api/role?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:120: const res = await s.ctx.get(`/api/product?${q}`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:127: const res = await s.ctx.get(`/api/product?page=1&pageSize=25&${key}=Milk`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:13: form = await (await s.ctx.get('/api/form-data/product')).json();
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:141: const res = await s.ctx.get(`/api/product?page=1&pageSize=5&search=${encodeURIComponent(v)}`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:147: const res = await s.anon.get('/api/product?page=1&pageSize=25');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:158: test.describe('GET /api/product/{id}', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:162: const res = await s.ctx.get(`/api/product/${p.id}`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:163: test.skip(res.status() === 404, 'GET /api/product/{id} not found - send me the real detail URL');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:171: const res = await s.ctx.get('/api/product/00000000-0000-0000-0000-000000000000');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:176: const res = await s.ctx.get('/api/product/not-a-guid');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:181: test.describe('POST /api/product validation (no product fixture required)', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:184: const res = await s.ctx.post('/api/product', { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:191: const res = await s.ctx.post('/api/product', {
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:199: const res = await s.anon.post('/api/product', { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:20: const res = await s.ctx.get(`/api/product?page=${p}&pageSize=${size}${extra}`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:36: test.describe('GET /api/product (list)', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:100: ['/api/location?page=1&pageSize=10', 'location'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:101: ['/api/company?page=1&pageSize=10', 'company'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:102: ['/api/franchisee?page=1&pageSize=10', 'franchisee'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:103: ['/api/location-group?page=1&pageSize=10', 'location group'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:117: const data = await getJson('/api/form-data/head-office');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:135: const body = await getJson('/api/price-book?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:143: const response = await s.ctx.get('/api/price-book?page=-1&pageSize=0');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:151: const data = await getJson('/api/form-data/distribution');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:162: const settings = await getJson('/api/distribution/settings');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:17: const body = await getJson('/api/promotion?page=1&pageSize=10');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:183: const overview = await getJson('/api/distribution/overview');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:207: ['/api/promotion?page=1&pageSize=10', 'promotion list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:208: ['/api/form-data/promotion', 'promotion form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:209: ['/api/promotion/summary', 'promotion summary'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:210: ['/api/business', 'business settings'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:211: ['/api/form-data/business', 'business form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:212: ['/api/location?page=1&pageSize=10', 'location list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:213: ['/api/company?page=1&pageSize=10', 'company list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:214: ['/api/franchisee?page=1&pageSize=10', 'franchisee list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:215: ['/api/location-group?page=1&pageSize=10', 'location-group list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:216: ['/api/form-data/head-office', 'head-office form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:217: ['/api/price-book?page=1&pageSize=10', 'price-book list'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:218: ['/api/form-data/distribution', 'distribution form data'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:219: ['/api/distribution/settings', 'distribution settings'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:220: ['/api/distribution/overview', 'distribution overview'],
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:25: const data = await getJson('/api/form-data/promotion');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:49: const summary = await getJson('/api/promotion/summary');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:57: const response = await s.ctx.get('/api/promotion?page=-1&pageSize=0');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:65: const data = await getJson('/api/form-data/business');
+D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts:80: const [business, form] = await Promise.all([getJson('/api/business'), getJson('/api/form-data/business')]);
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:101: test.describe('POST /api/account/register (token protection)', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:11: const r = await anon.get('/api/form-data/registration');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:110: const r = await anon.post('/api/account/register', { data: payload() });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:115: const r = await anon.post('/api/account/register', { data: { ...payload(), registrationToken: 'not.a.token' } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:120: const r = await anon.post('/api/account/register', { data: { ...payload(), registrationToken: s.token } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:130: const r = await anon.post('/api/account/register', { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:19: test.describe('GET /api/form-data/registration', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:21: const r = await anon.get('/api/form-data/registration');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:35: const p = await (await s.ctx.get('/api/form-data/product')).json();
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:55: const p = await (await s.ctx.get('/api/form-data/product')).json();
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:61: test.describe('POST /api/account/register/email (validation only - sends no mail)', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:71: const r = await anon.post('/api/account/register/email', { data: body });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:77: const r = await anon.post('/api/account/register/email', { data: { email: creds().email } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:82: test.describe('POST /api/account/register/verify (validation)', () => {
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:94: const r = await anon.post('/api/account/register/verify', { data: body });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:103: const r = await anon.post('/api/account/register/verify', { data: { email, code } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:109: const r = await anon.post('/api/account/login', { data: { email, password, deviceToken: process.env.DEVICE_TOKEN } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:115: const list = await (await authed.get('/api/product?page=1&pageSize=5')).json();
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:122: const r = await anon.post('/api/account/register/email', { data: { email } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:31: form = await (await anon.get('/api/form-data/registration')).json();
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:36: const r = await anon.post('/api/account/register/email', { data: { email } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:45: const r = await anon.post('/api/account/register/verify', { data: { email, code: '000000' } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:52: const r = await anon.post('/api/account/register/verify', { data: { email, code } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:76: const r = await anon.post('/api/account/register', { data: payload });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:96: const r = await anon.post('/api/account/register', { data: { registrationToken: regToken, fullName: 'Dup', password, businessName: 'Dup', tradingName: 'Dup', businessNumber: abn, phone: '432123456', industryId: form.industries[0].id, locationCountId: form.locationCounts[0].id, countryId: form.countries[0].id, locationName: 'Dup', locationPhone: '432123456', street: '1 A St', suburb: 'B', state: 'VIC', postcode: '3123' } });
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:16: { key: 'overview',   label: 'Overview',         permission: 'overview',          api: ['/api/overview', '/api/dashboard', '/api/overview/summary', '/api/dashboard/summary', '/api/home/summary', '/api/analytics/overview'], ui: /overview|dashboard/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:17: { key: 'product',    label: 'Products',         permission: 'product',           api: ['/api/product?page=1&pageSize=5'], ui: /products?/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:18: { key: 'category',   label: 'Categories',       permission: 'category',          api: ['/api/category', '/api/categories'], ui: /categor/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:19: { key: 'brand',      label: 'Brands',           permission: 'brand',             api: ['/api/brand', '/api/brands'], ui: /brands?/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:20: { key: 'supplier',   label: 'Suppliers',        permission: 'supplier',          api: ['/api/supplier', '/api/suppliers'], ui: /suppliers?/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:21: { key: 'customer',   label: 'Customers',        permission: 'customer',          api: ['/api/customer', '/api/customers'], ui: /^customers?$/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:22: { key: 'customer_account', label: 'Customer accounts', permission: 'customer_account', api: ['/api/customer-account', '/api/customer-accounts'], ui: /account/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:23: { key: 'inventory',  label: 'Inventory',        permission: 'inventory',         api: ['/api/inventory', '/api/inventory/summary', '/api/stock', '/api/stock-on-hand', '/api/stock-movement', '/api/stock-adjustment', '/api/stocktake', '/api/inventory/stock', '/api/inventory/levels', '/api/stock-transfer', '/api/stock-take'], ui: /inventory|stock/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:24: { key: 'purchasing', label: 'Purchasing',       permission: 'purchasing',        api: ['/api/purchase-order', '/api/purchasing', '/api/purchase-orders'], ui: /purchas/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:25: { key: 'price_change', label: 'Price changes',  permission: 'price_change',      api: ['/api/price-change', '/api/price-changes'], ui: /price change/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:26: { key: 'promotion',  label: 'Promotions',       permission: 'promotion',         api: ['/api/promotion', '/api/promotions'], ui: /promotion/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:27: { key: 'gift_card',  label: 'Gift cards',       permission: 'gift_card',         api: ['/api/gift-card', '/api/gift-cards'], ui: /gift/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:28: { key: 'loyalty',    label: 'Loyalty',          permission: 'loyalty',           api: ['/api/loyalty', '/api/loyalty/summary', '/api/loyalty-program', '/api/loyalty/program', '/api/loyalty/members', '/api/loyalty-member', '/api/loyalty/settings', '/api/loyalty/tiers'], ui: /loyalty/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:29: { key: 'store_credit', label: 'Store credit',   permission: 'store_credit',      api: ['/api/store-credit', '/api/store-credits'], ui: /store credit/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:30: { key: 'sales',      label: 'Sales',            permission: 'sales',             api: ['/api/sale', '/api/sales', '/api/sale/summary', '/api/sales/summary', '/api/order', '/api/orders', '/api/sales-history', '/api/sale-history', '/api/transaction'], ui: /^sales$/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:31: { key: 'pos',        label: 'POS',              permission: 'pos',               api: ['/api/pos', '/api/pos/sale-history', '/api/sale-history', '/api/pos/sales', '/api/pos/register', '/api/register', '/api/terminal', '/api/pos/settings', '/api/device'], ui: /pos|sale history/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:32: { key: 'report',     label: 'Reports',          permission: 'report',            api: ['/api/report', '/api/reports', '/api/report/summary', '/api/report/sales', '/api/report/list', '/api/reporting'], ui: /report/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:33: { key: 'payroll',    label: 'Payroll',          permission: 'payroll',           api: ['/api/payroll', '/api/payroll/runs', '/api/payroll-run', '/api/payroll/summary', '/api/pay-run', '/api/employee', '/api/employees', '/api/timesheet'], ui: /payroll/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:34: { key: 'metal_price', label: 'Metal prices',    permission: 'metal_price',       api: ['/api/metal-price', '/api/metal-prices'], ui: /metal/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:35: { key: 'recall',     label: 'Recalls',          permission: 'recall',            api: ['/api/recall', '/api/recalls'], ui: /recall/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:36: { key: 'label',      label: 'Label printing',   permission: 'label',             api: ['/api/label', '/api/labels', '/api/label/templates', '/api/label-template', '/api/label-templates', '/api/label/queue', '/api/label-print'], ui: /label/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:37: { key: 'location_settings', label: 'Location settings', permission: 'location_settings', api: ['/api/location', '/api/location-settings', '/api/locations'], ui: /location|store settings/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:38: { key: 'head_office', label: 'Head office',     permission: 'head_office',       api: ['/api/head-office', '/api/head-office/summary', '/api/headoffice', '/api/location-group', '/api/location-groups', '/api/area', '/api/areas', '/api/business', '/api/business/current'], ui: /head office/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:39: { key: 'role',       label: 'Roles',            permission: 'role',              api: ['/api/role', '/api/roles'], ui: /roles?/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules.registry.ts:40: { key: 'user',       label: 'Users',            permission: 'user',              api: ['/api/user', '/api/users', '/api/staff', '/api/team', '/api/team-member', '/api/account/users', '/api/business/users', '/api/user/list'], ui: /^users?$/i },
+D:\retail-admin-tests\retail-admin-tests\tests\modules\00-environment-account.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\00-environment-account.spec.ts:9: for (const endpoint of ["/api/account/me"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\01-business-locations.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\01-business-locations.spec.ts:9: for (const endpoint of ["/api/form-data/business","/api/business","/api/location?page=1\u0026pageSize=10","/api/form-data/head-office"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\02-staff-roles.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\02-staff-roles.spec.ts:9: for (const endpoint of ["/api/staff?page=1\u0026pageSize=10","/api/role?page=1\u0026pageSize=10"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\03-products.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\03-products.spec.ts:9: for (const endpoint of ["/api/form-data/product","/api/missing-detail/summary"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\04-product-fields-labels.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\04-product-fields-labels.spec.ts:9: for (const endpoint of ["/api/settings/item-field","/api/form-data/settings","/api/form-data/label"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\05-inventory.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\05-inventory.spec.ts:9: for (const endpoint of ["/api/stock-adjustment?page=1\u0026pageSize=10","/api/form-data/stock-adjustment"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\06-suppliers-purchasing.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\06-suppliers-purchasing.spec.ts:9: for (const endpoint of ["/api/supplier?page=1\u0026pageSize=10","/api/purchase-order?page=1\u0026pageSize=10","/api/form-data/purchasing","/api/goods-receipt?page=1\u0026pageSize=10","/api/supplier-invoice?page=1\u0026pageSize=10","/api/supplier-invoice/summary","/api/purchase-credit-note?page=1\u0026pageSize=10"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\07-price-management.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\07-price-management.spec.ts:9: for (const endpoint of ["/api/price-change?page=1\u0026pageSize=10","/api/form-data/price-change","/api/price-book?page=1\u0026pageSize=10"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\08-pos-devices.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\08-pos-devices.spec.ts:9: for (const endpoint of ["/api/device/register?page=1\u0026pageSize=10","/api/device/pos-device?page=1\u0026pageSize=10","/api/device/printer?page=1\u0026pageSize=10","/api/receipt-template?page=1\u0026pageSize=10","/api/form-data/device"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\09-customers.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\09-customers.spec.ts:9: for (const endpoint of ["/api/customer?page=1\u0026pageSize=10","/api/form-data/customer"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\10-promotions.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\10-promotions.spec.ts:9: for (const endpoint of ["/api/promotion?page=1\u0026pageSize=10","/api/form-data/promotion","/api/promotion/summary"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\11-loyalty-giftcards.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\11-loyalty-giftcards.spec.ts:9: for (const endpoint of ["/api/form-data/loyalty","/api/loyalty/overview","/api/loyalty/program","/api/loyalty-member?page=1\u0026pageSize=10","/api/form-data/gift-card","/api/gift-card?page=1\u0026pageSize=10","/api/gift-card/summary"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\12-head-office-distribution.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\12-head-office-distribution.spec.ts:9: for (const endpoint of ["/api/location?page=1\u0026pageSize=10","/api/company?page=1\u0026pageSize=10","/api/franchisee?page=1\u0026pageSize=10","/api/location-group?page=1\u0026pageSize=10","/api/form-data/head-office","/api/form-data/distribution","/api/distribution/settings","/api/distribution/overview"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\13-payroll.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\13-payroll.spec.ts:9: for (const endpoint of ["/api/form-data/payroll","/api/employee?page=1\u0026pageSize=10\u0026isActive=true","/api/roster-shift?weekStart=${ROSTER_WEEK_START}","/api/time-entry?page=1\u0026pageSize=10","/api/time-entry/summary"]) {
+D:\retail-admin-tests\retail-admin-tests\tests\modules\14-settings-tax-units-reporting.spec.ts:2: import { createSession, disposeSession, Session } from '../api/api-helpers';
+D:\retail-admin-tests\retail-admin-tests\tests\modules\14-settings-tax-units-reporting.spec.ts:9: for (const endpoint of ["/api/settings/unit","/api/settings/tax","/api/settings/reporting-group","/api/form-data/settings"]) {
+D:\retail-admin-tests\retail-admin-tests\tools\preflight.js:20: await probe('UAT API', `${process.env.API_URL || 'https://uatrposapi.posapt.au'}/api/form-data/product`);
+D:\retail-admin-tests\retail-admin-tests\tools\run-mutations.js:11: console.error('Product lifecycle blocked: configured collection/item paths must be confirmed /api/product routes and the item path must contain {id}.');
+D:\retail-admin-tests\retail-admin-tests\tools\run-mutations.js:21: const command = 'npx playwright test tests/api/product.api.spec.ts --project=api';
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:10: 'tests/api/missing-detail.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:11: 'tests/api/modules-deep.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:12: 'tests/api/product.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:13: 'tests/api/label-price-change.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:14: 'tests/api/account-stock-purchasing.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:15: 'tests/api/customer-loyalty-gift-card.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:16: 'tests/api/promotion-business-head-office-distribution.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:17: 'tests/api/payroll-staff-settings-device.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:28: gate: [['mutation safety gate', 'npx playwright test tests/api/mutation-gate.api.spec.ts --project=api']],
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:30: ['login and registration API validation', `node tools/preflight.js api && npx playwright test tests/api/auth.api.spec.ts tests/api/registration.api.spec.ts --project=api`],
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:33: financial: [['financial reference arithmetic', 'npx playwright test tests/api/financial-invariants.api.spec.ts --project=api']],
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:6: 'tests/api/auth.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:7: 'tests/api/registration.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:8: 'tests/api/discover.api.spec.ts',
+D:\retail-admin-tests\retail-admin-tests\tools\run-safe.js:9: 'tests/api/form-data.api.spec.ts',

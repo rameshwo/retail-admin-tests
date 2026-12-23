@@ -1,0 +1,4 @@
+BASE_URL=https://uatretailadmin.posapt.au
+API_URL=https://uatrposapi.posapt.au
+ALLOW_PRODUCT_MUTATIONS=false
+ALLOW_REGISTRATION_FLOW=false

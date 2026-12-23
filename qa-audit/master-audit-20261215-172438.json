@@ -1,0 +1,173 @@
+﻿{
+    "Project":  "D:\\retail-admin-tests\\retail-admin-tests",
+    "Completed":  "2026-12-15T17:27:04.9771194+05:45",
+    "FolderCount":  114,
+    "FileCount":  896,
+    "TestSourceFiles":  47,
+    "EmptyFiles":  4,
+    "HashedFiles":  204,
+    "DuplicateGroups":  20,
+    "HashSkippedFiles":  0,
+    "Evidence":  {
+                     "TotalFiles":  184,
+                     "Screenshots":  14,
+                     "Videos":  144,
+                     "TraceArchives":  8,
+                     "OtherFiles":  18
+                 },
+    "Checks":  [
+                   {
+                       "Area":  "Folders",
+                       "Name":  "Directory inventory",
+                       "Status":  "PASS",
+                       "Details":  "114 subfolders inventoried"
+                   },
+                   {
+                       "Area":  "Files",
+                       "Name":  "File inventory",
+                       "Status":  "PASS",
+                       "Details":  "896 files inventoried"
+                   },
+                   {
+                       "Area":  "Folders",
+                       "Name":  "Folder summary",
+                       "Status":  "PASS",
+                       "Details":  "115 folder summaries created"
+                   },
+                   {
+                       "Area":  "Files",
+                       "Name":  "Empty files",
+                       "Status":  "WARN",
+                       "Details":  "4 empty files found"
+                   },
+                   {
+                       "Area":  "Duplicates",
+                       "Name":  "Identical file groups",
+                       "Status":  "WARN",
+                       "Details":  "20 groups; no files deleted"
+                   },
+                   {
+                       "Area":  "Duplicates",
+                       "Name":  "Hashing skipped files",
+                       "Status":  "PASS",
+                       "Details":  "0 files could not be hashed"
+                   },
+                   {
+                       "Area":  "Security",
+                       "Name":  "Git ignore: .env",
+                       "Status":  "PASS",
+                       "Details":  "Pattern found"
+                   },
+                   {
+                       "Area":  "Security",
+                       "Name":  "Git ignore: .auth",
+                       "Status":  "PASS",
+                       "Details":  "Pattern found"
+                   },
+                   {
+                       "Area":  "Security",
+                       "Name":  "Git ignore: test-results",
+                       "Status":  "PASS",
+                       "Details":  "Pattern found"
+                   },
+                   {
+                       "Area":  "Security",
+                       "Name":  "Git ignore: playwright-report",
+                       "Status":  "PASS",
+                       "Details":  "Pattern found"
+                   },
+                   {
+                       "Area":  "Security",
+                       "Name":  "Sensitive file inventory",
+                       "Status":  "PASS",
+                       "Details":  "2 sensitive files listed without reading their contents"
+                   },
+                   {
+                       "Area":  "Configuration",
+                       "Name":  "package.json",
+                       "Status":  "PASS",
+                       "Details":  "Valid JSON"
+                   },
+                   {
+                       "Area":  "Configuration",
+                       "Name":  "package-lock.json",
+                       "Status":  "PASS",
+                       "Details":  "Found"
+                   },
+                   {
+                       "Area":  "Playwright",
+                       "Name":  "Reporter properties",
+                       "Status":  "PASS",
+                       "Details":  "1 reporter declaration(s) detected"
+                   },
+                   {
+                       "Area":  "Playwright",
+                       "Name":  "Config keyword: video",
+                       "Status":  "PASS",
+                       "Details":  "Detected"
+                   },
+                   {
+                       "Area":  "Playwright",
+                       "Name":  "Config keyword: screenshot",
+                       "Status":  "PASS",
+                       "Details":  "Detected"
+                   },
+                   {
+                       "Area":  "Playwright",
+                       "Name":  "Config keyword: trace",
+                       "Status":  "PASS",
+                       "Details":  "Detected"
+                   },
+                   {
+                       "Area":  "Playwright",
+                       "Name":  "Config keyword: projects",
+                       "Status":  "PASS",
+                       "Details":  "Detected"
+                   },
+                   {
+                       "Area":  "Playwright",
+                       "Name":  "Config keyword: testDir",
+                       "Status":  "PASS",
+                       "Details":  "Detected"
+                   },
+                   {
+                       "Area":  "Tests",
+                       "Name":  "Test source inventory",
+                       "Status":  "PASS",
+                       "Details":  "47 test source files found"
+                   },
+                   {
+                       "Area":  "Evidence",
+                       "Name":  "Test-results inventory",
+                       "Status":  "PASS",
+                       "Details":  "184 files inventoried"
+                   },
+                   {
+                       "Area":  "Evidence",
+                       "Name":  "HTML report folder",
+                       "Status":  "PASS",
+                       "Details":  "1 files found"
+                   },
+                   {
+                       "Area":  "TypeScript",
+                       "Name":  "Compilation",
+                       "Status":  "PASS",
+                       "Details":  "No TypeScript errors"
+                   },
+                   {
+                       "Area":  "Playwright",
+                       "Name":  "Test execution",
+                       "Status":  "WARN",
+                       "Details":  "Audit only. Use -RunTests after reviewing UAT side effects."
+                   }
+               ],
+    "Warnings":  [
+                     "Review empty files. Some may be intentional placeholders.",
+                     "Review duplicate-files.csv before deciding whether files can be consolidated."
+                 ],
+    "Errors":  [
+
+               ],
+    "TypeScriptExitCode":  0,
+    "PlaywrightExitCode":  null
+}

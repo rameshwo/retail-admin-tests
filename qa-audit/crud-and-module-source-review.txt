@@ -1,0 +1,1055 @@
+﻿POSAPT COMPLETE CRUD AND MODULE SOURCE REVIEW
+Generated: 12/16/2026 09:41:23
+
+==========================================================================================
+FILE: .\tests\crud.spec.ts
+==========================================================================================
+import { test, expect } from '@playwright/test';
+import { modules } from './modules.config';
+import { ADD_BTN, SAVE_BTN, UPDATE_BTN, fillForm, expectToast, rowFor, rowAction } from './helpers';
+
+const mutationsEnabled = false; // Existing non-product UAT entities are read-only by project policy.
+
+for (const m of modules.filter(x => !x.skip)) {
+  test.describe(`${m.name} module`, () => {
+    test.describe.configure({ mode: 'serial' });
+    test.skip(!mutationsEnabled, 'Non-product UI mutations are disabled by the UAT read-only policy.');
+
+    test('list page loads with table and search', async ({ page }) => {
+      await page.goto(m.path);
+      await page.waitForLoadState('networkidle');
+      await expect(page.locator('table, [role=grid], [role=table]').first()).toBeVisible();
+      const search = page.getByPlaceholder(/search/i).first();
+      if (await search.count()) {
+        await search.fill('zzzz-no-match-123');
+        await page.keyboard.press('Enter');
+        await page.waitForLoadState('networkidle');
+      }
+    });
+
+    test('validation: empty form shows errors', async ({ page }) => {
+      await page.goto(m.path);
+      await page.getByRole('button', { name: ADD_BTN }).or(page.getByRole('link', { name: ADD_BTN })).first().click();
+      await page.getByRole('button', { name: SAVE_BTN }).last().click();
+      await expect(page.locator('[class*=error], [class*=invalid], [role=alert], .text-red-500, :invalid').first()).toBeVisible();
+    });
+
+    test('create', async ({ page }) => {
+      await page.goto(m.path);
+      await page.getByRole('button', { name: ADD_BTN }).or(page.getByRole('link', { name: ADD_BTN })).first().click();
+      await fillForm(page, m.create);
+      await page.getByRole('button', { name: SAVE_BTN }).last().click();
+      await expectToast(page, /success|created|added|saved/i);
+      await page.goto(m.path);
+      await expect(rowFor(page, m.create[m.identity])).toBeVisible();
+    });
+
+    test('edit / update', async ({ page }) => {
+      await page.goto(m.path);
+      const search = page.getByPlaceholder(/search/i).first();
+      if (await search.count()) { await search.fill(m.create[m.identity]); await page.keyboard.press('Enter'); await page.waitForLoadState('networkidle'); }
+      await rowAction(page, rowFor(page, m.create[m.identity]), /edit/i);
+      await fillForm(page, m.edit);
+      await page.getByRole('button', { name: UPDATE_BTN }).last().click();
+      await expectToast(page, /success|updated|saved/i);
+      await page.goto(m.path);
+      await expect(rowFor(page, m.edit[m.identity])).toBeVisible();
+    });
+
+    test('delete', async ({ page }) => {
+      test.skip(m.canDelete === false, 'delete disabled for this module');
+      await page.goto(m.path);
+      const search = page.getByPlaceholder(/search/i).first();
+      if (await search.count()) { await search.fill(m.edit[m.identity]); await page.keyboard.press('Enter'); await page.waitForLoadState('networkidle'); }
+      await rowAction(page, rowFor(page, m.edit[m.identity]), /delete|remove/i);
+      await page.getByRole('button', { name: /confirm|yes|delete|ok/i }).last().click();
+      await expectToast(page, /deleted|removed|success/i);
+      await expect(rowFor(page, m.edit[m.identity])).toHaveCount(0);
+    });
+  });
+}
+
+==========================================================================================
+FILE: .\tests\api\crud.api.spec.ts
+==========================================================================================
+import { test, expect } from '@playwright/test';
+import { createSession, disposeSession, extractId, Session } from './api-helpers';
+import { apiModules } from './api-modules.config';
+
+let s: Session;
+const mutationsEnabled = false; // Existing non-product UAT entities are read-only by project policy.
+test.beforeAll(async () => { s = await createSession(); });
+test.afterAll(async () => { await disposeSession(s); });
+
+for (const m of apiModules) {
+  test.describe(`API ${m.name}`, () => {
+    test.describe.configure({ mode: 'serial' });
+    let id: string | undefined;
+    let missing = false;
+    let base = m.path;
+
+    test.beforeAll(async () => {
+      missing = true;
+      for (const p of [m.path, ...(m.alt || [])]) {
+        const probe = await s.ctx.get(p);
+        if (probe.status() !== 404 && probe.status() !== 405) { base = p; missing = false; break; }
+      }
+    });
+
+    test('account has view/manage permission', async () => {
+      test.skip(missing, `${base} not found - fix the path`);
+      expect(s.account.permissions).toContain(m.viewPermission);
+      expect(s.account.permissions).toContain(m.managePermission);
+    });
+
+    test('list (GET)', async () => {
+      test.skip(missing, `${base} not found - fix the path`);
+      const res = await s.ctx.get(base);
+      expect(res.status(), await res.text()).toBe(200);
+      expect(res.headers()['content-type']).toContain('json');
+    });
+
+    test('list with pagination/search params does not error', async () => {
+      test.skip(missing, `${base} not found`);
+      for (const q of ['?page=1&pageSize=5', '?search=zzzz-no-match', '?pageSize=-1']) {
+        const res = await s.ctx.get(base + q);
+        expect(res.status(), q).toBeLessThan(500);
+      }
+    });
+
+    test('create (POST)', async () => {
+      test.skip(missing, `${base} not found`);
+      test.skip(!mutationsEnabled, 'Non-product module mutations are disabled by the UAT read-only policy.');
+      const res = await s.ctx.post(base, { data: m.create });
+      expect([200, 201], await res.text()).toContain(res.status());
+      id = extractId(await res.json().catch(() => ({})));
+      expect(id, 'create response should return an id').toBeTruthy();
+    });
+
+    test('get by id', async () => {
+      test.skip(!id, 'no id from create');
+      const res = await s.ctx.get(`${base}/${id}`);
+      expect(res.status()).toBe(200);
+    });
+
+    test('update (PUT)', async () => {
+      test.skip(!id, 'no id from create');
+      test.skip(!mutationsEnabled, 'Non-product module mutations are disabled by the UAT read-only policy.');
+      let res = await s.ctx.put(`${base}/${id}`, { data: { ...m.update, id } });
+      if (res.status() === 405) res = await s.ctx.patch(`${base}/${id}`, { data: m.update });
+      expect([200, 204], await res.text()).toContain(res.status());
+      const check = await s.ctx.get(`${base}/${id}`);
+      const body = JSON.stringify(await check.json());
+      const firstVal = String(Object.values(m.update)[0]);
+      expect(body).toContain(firstVal);
+    });
+
+    test('validation: empty body rejected (4xx)', async () => {
+      test.skip(missing, `${base} not found`);
+      const res = await s.ctx.post(base, { data: {} });
+      expect(res.status()).toBeGreaterThanOrEqual(400);
+      expect(res.status()).toBeLessThan(500);
+    });
+
+    test('get unknown id returns 404', async () => {
+      test.skip(missing, `${base} not found`);
+      const res = await s.ctx.get(`${base}/00000000-0000-0000-0000-000000000000`);
+      // This API validates GUIDs before looking up the record and returns 400.
+      expect([400, 404]).toContain(res.status());
+    });
+
+    test('anonymous create is rejected', async () => {
+      test.skip(missing, `${base} not found`);
+      const res = await s.anon.post(base, { data: m.create });
+      expect([401, 403]).toContain(res.status());
+    });
+
+    test('delete (DELETE)', async () => {
+      test.skip(!id || m.canDelete === false, 'no id or delete disabled');
+      test.skip(!mutationsEnabled, 'Non-product module mutations are disabled by the UAT read-only policy.');
+      const res = await s.ctx.delete(`${base}/${id}`);
+      expect([200, 204], await res.text()).toContain(res.status());
+      const after = await s.ctx.get(`${base}/${id}`);
+      // Unknown GUIDs are reported as 400 by this API after deletion.
+      expect([400, 404, 410]).toContain(after.status());
+    });
+  });
+}
+
+==========================================================================================
+FILE: .\tests\api\api-helpers.ts
+==========================================================================================
+import { APIRequestContext, request } from '@playwright/test';
+
+export const API = process.env.API_URL || 'https://uatrposapi.posapt.au';
+
+export function creds() {
+  const email = process.env.USER_EMAIL;
+  const password = process.env.USER_PASSWORD;
+  if (!email || !password) throw new Error('Set USER_EMAIL and USER_PASSWORD in .env');
+  return { email, password, deviceToken: process.env.DEVICE_TOKEN };
+}
+
+export function assertSafeMethod(method: string) {
+  const verb = method.toUpperCase();
+  if (['GET', 'HEAD', 'OPTIONS'].includes(verb)) return;
+  throw new Error(`Blocked ${verb}: non-read requests are disabled outside the product-only lifecycle suite.`);
+}
+
+export function assertProductMutation(method: string) {
+  const verb = method.toUpperCase();
+  if (!['POST', 'PUT', 'PATCH', 'DELETE'].includes(verb))
+    throw new Error(`Unsupported product mutation method: ${verb}`);
+  if (process.env.ALLOW_PRODUCT_MUTATIONS !== 'true' || process.env.RUN_PRODUCT_LIFECYCLE !== 'true')
+    throw new Error(`Blocked product ${verb}: run the guarded product-only lifecycle command after confirming disposable UAT data and cleanup.`);
+  const collection = process.env.PRODUCT_COLLECTION_PATH;
+  const item = process.env.PRODUCT_ITEM_PATH;
+  const idPath = process.env.PRODUCT_ID_PATH;
+  if (!collection || !/^\/api\/product(?:\/|$)/.test(collection) || !item || !/^\/api\/product\/.*\{id\}/.test(item) || !idPath)
+    throw new Error('Product mutation paths and PRODUCT_ID_PATH must match the confirmed UAT API contract.');
+  return { collection, item, idPath };
+}
+
+export async function loginRaw(ctx: APIRequestContext, data: Record<string, unknown> = creds()) {
+  return ctx.post('/api/account/login', { data });
+}
+
+export interface Session {
+  ctx: APIRequestContext;
+  anon: APIRequestContext;
+  token: string;
+  account: any;
+  authMode: 'login' | 'api-token' | 'custom-header';
+}
+
+/** Logs in via the API and returns an authenticated + an anonymous request context. */
+export async function createSession(): Promise<Session> {
+  const anon = await request.newContext({ baseURL: API, ignoreHTTPSErrors: true });
+  const providedHeaders: Record<string, string> = {};
+  if (process.env.API_TOKEN) providedHeaders.Authorization = `Bearer ${process.env.API_TOKEN}`;
+  if (process.env.API_AUTH_HEADER && process.env.API_AUTH_VALUE)
+    providedHeaders[process.env.API_AUTH_HEADER] = process.env.API_AUTH_VALUE;
+
+  if (Object.keys(providedHeaders).length) {
+    const authMode = process.env.API_TOKEN ? 'api-token' : 'custom-header';
+    const ctx = await request.newContext({
+      baseURL: API,
+      ignoreHTTPSErrors: true,
+      extraHTTPHeaders: providedHeaders,
+    });
+    const res = await ctx.get('/api/account/me');
+    if (!res.ok()) {
+      await ctx.dispose();
+      await anon.dispose();
+      throw new Error(`Provided API authentication failed: ${res.status()} ${await res.text()}`);
+    }
+    return { ctx, anon, token: process.env.API_TOKEN || '', account: await res.json(), authMode };
+  }
+
+  const res = await loginRaw(anon);
+  if (!res.ok()) throw new Error(`API login failed: ${res.status()} ${await res.text()}`);
+  const body = await res.json();
+  const token: string = body.login.accessToken;
+  const ctx = await request.newContext({
+    baseURL: API,
+    ignoreHTTPSErrors: true,
+    extraHTTPHeaders: { Authorization: `Bearer ${token}` },
+  });
+  return { ctx, anon, token, account: body.login.account, authMode: 'login' };
+}
+
+export async function disposeSession(s?: Session) {
+  await s?.ctx.dispose();
+  await s?.anon.dispose();
+}
+
+export function decodeJwt(token: string): Record<string, any> {
+  return JSON.parse(Buffer.from(token.split('.')[1], 'base64url').toString('utf8'));
+}
+
+export function extractId(body: any): string | undefined {
+  return body?.id ?? body?.data?.id ?? body?.result?.id ?? body?.value?.id;
+}
+
+==========================================================================================
+FILE: .\tests\helpers.ts
+==========================================================================================
+import { Page, Locator, expect } from '@playwright/test';
+
+export const ADD_BTN = /^\s*(\+\s*)?(add|create|new)\b/i;
+export const SAVE_BTN = /save|submit|create|add/i;
+export const UPDATE_BTN = /update|save/i;
+
+/** Fill a field by label, placeholder, or name attribute. */
+export async function fillField(page: Page, key: string, value: string) {
+  const candidates: Locator[] = [
+    page.getByLabel(key, { exact: false }),
+    page.getByPlaceholder(new RegExp(key, 'i')),
+    page.locator(`[name*="${key}" i]`),
+  ];
+  for (const c of candidates) {
+    if (await c.count()) {
+      const el = c.first();
+      const tag = await el.evaluate(e => e.tagName.toLowerCase());
+      if (tag === 'select') await el.selectOption({ label: value }).catch(() => el.selectOption(value));
+      else await el.fill(value);
+      return;
+    }
+  }
+  throw new Error(`Field not found: "${key}"`);
+}
+
+export async function fillForm(page: Page, data: Record<string, string>) {
+  for (const [k, v] of Object.entries(data)) await fillField(page, k, v);
+}
+
+export async function expectToast(page: Page, re: RegExp) {
+  await expect(page.getByText(re).first()).toBeVisible({ timeout: 15_000 });
+}
+
+export function rowFor(page: Page, text: string) {
+  return page.getByRole('row').filter({ hasText: text }).first();
+}
+
+/** Click a row action (edit/delete/view); falls back to a kebab/more menu. */
+export async function rowAction(page: Page, row: Locator, action: RegExp) {
+  const direct = row.getByRole('button', { name: action }).or(row.getByRole('link', { name: action })).or(row.locator(`[title*="${action.source.replace(/\W/g, '')}" i], [aria-label*="${action.source.replace(/\W/g, '')}" i]`));
+  if (await direct.count()) { await direct.first().click(); return; }
+  await row.getByRole('button', { name: /more|actions|menu|\.\.\./i }).first().click();
+  await page.getByRole('menuitem', { name: action }).click();
+}
+
+export function slug(s: string) {
+  return s.replace(/https?:\/\/[^/]+/, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';
+}
+
+==========================================================================================
+FILE: .\tests\modules\module-runner.ts
+==========================================================================================
+import { APIRequestContext, expect } from '@playwright/test';
+
+function currentWeekStart(): string {
+  const date = new Date();
+  date.setUTCHours(0, 0, 0, 0);
+  const day = date.getUTCDay() || 7;
+  date.setUTCDate(date.getUTCDate() - day + 1);
+  return date.toISOString().slice(0, 10);
+}
+
+export async function assertModuleEndpoint(ctx: APIRequestContext, template: string) {
+  const endpoint = template.replace('${ROSTER_WEEK_START}', process.env.ROSTER_WEEK_START || currentWeekStart());
+  const response = await ctx.get(endpoint);
+  expect(response.status(), `${endpoint} should return HTTP 200`).toBe(200);
+  expect((response.headers()['content-type'] || '').toLowerCase()).toContain('application/json');
+  const body = await response.json();
+  expect(body).not.toBeNull();
+  expect(typeof body).toBe('object');
+}
+
+==========================================================================================
+FILE: .\tests\api\api-modules.config.ts
+==========================================================================================
+/**
+ * One entry per API resource. Paths are guesses based on the permission names;
+ * a module whose list endpoint returns 404 is skipped automatically with a note.
+ * Fix `path` and the payloads using api-endpoints.json / api-probe.json.
+ */
+export interface ApiModule {
+  name: string;
+  path: string;               // collection endpoint, e.g. /api/brand
+  alt?: string[];             // other paths to try if `path` returns 404
+  viewPermission: string;
+  managePermission: string;
+  create: Record<string, unknown>;
+  update: Record<string, unknown>;
+  idKey?: string;             // default 'id'
+  canDelete?: boolean;
+}
+
+const t = Date.now().toString().slice(-6);
+
+export const apiModules: ApiModule[] = [
+  { name: 'Brands', path: '/api/brand', alt: ['/api/brands'], viewPermission: 'brand.view', managePermission: 'brand.manage',
+    create: { name: `AUTO Brand ${t}` }, update: { name: `AUTO Brand ${t} Edited` } },
+  { name: 'Categories', path: '/api/category', alt: ['/api/categories'], viewPermission: 'category.view', managePermission: 'category.manage',
+    create: { name: `AUTO Category ${t}` }, update: { name: `AUTO Category ${t} Edited` } },
+  { name: 'Customers', path: '/api/customer', alt: ['/api/customers'], viewPermission: 'customer.view', managePermission: 'customer.manage',
+    create: { name: `AUTO Customer ${t}`, email: `auto${t}@example.com`, phone: '0400000000' },
+    update: { name: `AUTO Customer ${t} Edited`, email: `auto${t}@example.com`, phone: '0400000000' } },
+  { name: 'Suppliers', path: '/api/supplier', alt: ['/api/suppliers'], viewPermission: 'supplier.view', managePermission: 'supplier.manage',
+    create: { name: `AUTO Supplier ${t}`, code: `AUTO-${t}` }, update: { name: `AUTO Supplier ${t} Edited`, code: `AUTO-${t}` } },
+  { name: 'Promotions', path: '/api/promotion', alt: ['/api/promotions'], viewPermission: 'promotion.view', managePermission: 'promotion.manage',
+    create: { name: `AUTO Promo ${t}` }, update: { name: `AUTO Promo ${t} Edited` } },
+  { name: 'Roles', path: '/api/role', alt: ['/api/roles'], viewPermission: 'role.view', managePermission: 'role.manage',
+    create: { name: `AUTO Role ${t}`, permissions: [] }, update: { name: `AUTO Role ${t} Edited`, permissions: [] } },
+  { name: 'Users', path: '/api/user', alt: ['/api/users'], viewPermission: 'user.view', managePermission: 'user.manage',
+    create: { fullName: `AUTO User ${t}`, email: `autouser${t}@example.com`, password: 'Test@12345' },
+    update: { fullName: `AUTO User ${t} Edited`, email: `autouser${t}@example.com` } },
+];
+
+==========================================================================================
+FILE: .\tests\modules.config.ts
+==========================================================================================
+/**
+ * One entry per module. Run `npm run discover` first, open modules.json,
+ * then add each module here with its real path and form field labels.
+ * Test data is prefixed with AUTO so it is easy to find/clean on UAT.
+ */
+export interface ModuleDef {
+  name: string;
+  path: string;
+  /** field label/placeholder/name -> value */
+  create: Record<string, string>;
+  edit: Record<string, string>;
+  /** key from `create` used to find the row in the list */
+  identity: string;
+  /** set false to skip delete (e.g. not allowed) */
+  canDelete?: boolean;
+  /** set true to skip entirely until configured */
+  skip?: boolean;
+}
+
+const stamp = Date.now().toString().slice(-6);
+
+export const modules: ModuleDef[] = [
+  {
+    name: 'Products', path: '/products', identity: 'Name',
+    create: { Name: `AUTO Product ${stamp}`, Price: '10', SKU: `AUTO-${stamp}` },
+    edit: { Name: `AUTO Product ${stamp} Edited`, Price: '15' },
+  },
+  {
+    name: 'Categories', path: '/categories', identity: 'Name',
+    create: { Name: `AUTO Category ${stamp}` },
+    edit: { Name: `AUTO Category ${stamp} Edited` },
+  },
+  {
+    name: 'Customers', path: '/customers', identity: 'Name',
+    create: { Name: `AUTO Customer ${stamp}`, Email: `auto${stamp}@example.com`, Phone: '0400000000' },
+    edit: { Name: `AUTO Customer ${stamp} Edited` },
+  },
+  {
+    name: 'Stores', path: '/stores', identity: 'Name',
+    create: { Name: `AUTO Store ${stamp}` },
+    edit: { Name: `AUTO Store ${stamp} Edited` },
+  },
+  {
+    name: 'Users', path: '/users', identity: 'Name',
+    create: { Name: `AUTO User ${stamp}`, Email: `autouser${stamp}@example.com`, Password: 'Test@12345' },
+    edit: { Name: `AUTO User ${stamp} Edited` },
+  },
+  // Add more modules here (Suppliers, Orders, Inventory, Discounts, Taxes, Reports...)
+];
+
+==========================================================================================
+FILE: .\tests\api\label-price-change.api.spec.ts
+==========================================================================================
+import { test, expect } from '@playwright/test';
+import { createSession, disposeSession, Session } from './api-helpers';
+
+let s: Session;
+let label: any;
+let priceChange: any;
+
+test.beforeAll(async () => {
+  s = await createSession();
+  const [labels, prices] = await Promise.all([
+    s.ctx.get('/api/form-data/label'),
+    s.ctx.get('/api/form-data/price-change'),
+  ]);
+  expect(labels.status(), 'label form-data').toBe(200);
+  expect(prices.status(), 'price-change form-data').toBe(200);
+  label = await labels.json();
+  priceChange = await prices.json();
+});
+test.afterAll(async () => { await disposeSession(s); });
+
+test.describe('Labels and barcodes form data', () => {
+  test('returns the eight supported templates with fields and valid default sizes', async () => {
+    expect(label.templates).toHaveLength(8);
+    const sizes = new Set(label.sizes.map((x: any) => x.value));
+    const fields = new Set(label.fields.map((x: any) => x.value));
+    expect(new Set(label.templates.map((x: any) => x.value)).size).toBe(8);
+    for (const template of label.templates) {
+      expect(template.label).toBeTruthy();
+      expect(sizes.has(template.defaultSize), `${template.value} defaultSize`).toBe(true);
+      expect(template.fields.length, template.value).toBeGreaterThan(0);
+      for (const field of template.fields)
+        expect(fields.has(field), `${template.value} references unknown field ${field}`).toBe(true);
+    }
+  });
+
+  test('all six label sizes have positive dimensions and usable grid counts', async () => {
+    expect(label.sizes).toHaveLength(6);
+    expect(new Set(label.sizes.map((x: any) => x.value)).size).toBe(6);
+    for (const size of label.sizes) {
+      expect(size.widthMm).toBeGreaterThan(0);
+      expect(size.heightMm).toBeGreaterThan(0);
+      expect(Number.isInteger(size.columns) && size.columns > 0).toBe(true);
+      expect(Number.isInteger(size.rows) && size.rows > 0).toBe(true);
+    }
+    expect(label.sizes.find((x: any) => x.value === 'a4_24').columns * label.sizes.find((x: any) => x.value === 'a4_24').rows).toBe(24);
+    expect(label.sizes.find((x: any) => x.value === 'a4_65').columns * label.sizes.find((x: any) => x.value === 'a4_65').rows).toBe(65);
+  });
+
+  test('supports the documented barcode formats, embeds and optional empty lists', async () => {
+    expect(label.formats.map((x: any) => x.value)).toEqual(expect.arrayContaining(['ean13', 'upca', 'code128', 'qr']));
+    expect(label.embeds.map((x: any) => x.value)).toEqual(expect.arrayContaining(['weight', 'price']));
+    for (const key of ['locations', 'printers', 'customerGroups']) expect(Array.isArray(label[key]), key).toBe(true);
+    expect(label.locations.length).toBeGreaterThan(0);
+    expect(Array.isArray(label.printers)).toBe(true); // Empty printer configuration is valid UAT data.
+    expect(Array.isArray(label.customerGroups)).toBe(true);
+  });
+
+  test('anonymous caller cannot read label configuration', async () => {
+    const r = await s.anon.get('/api/form-data/label');
+    expect([401, 403]).toContain(r.status());
+  });
+});
+
+test.describe('Bulk price change form data and list', () => {
+  test('returns every status, direction, method, rounding and reason option', async () => {
+    const expected: Record<string, string[]> = {
+      statuses: ['draft', 'scheduled', 'applied', 'cancelled', 'reversed'],
+      directions: ['increase', 'decrease', 'set'],
+      methods: ['percent', 'amount'],
+      roundings: ['none', 'end_95', 'end_99', 'nearest_005', 'nearest_010', 'whole'],
+      reasons: ['supplier_cost', 'market', 'promotion_ending', 'seasonal', 'margin', 'metal_rates', 'other'],
+    };
+    for (const [key, values] of Object.entries(expected)) {
+      expect(Array.isArray(priceChange[key]), key).toBe(true);
+      expect(priceChange[key].map((x: any) => x.value), key).toEqual(expect.arrayContaining(values));
+      expect(new Set(priceChange[key].map((x: any) => x.value)).size, `${key} unique values`).toBe(priceChange[key].length);
+    }
+    expect(typeof priceChange.canManage).toBe('boolean');
+    for (const key of ['categories', 'brands', 'suppliers']) expect(Array.isArray(priceChange[key]), key).toBe(true);
+  });
+
+  test('price change list returns a successful JSON response with valid paging', async () => {
+    const r = await s.ctx.get('/api/price-change?page=1&pageSize=10');
+    expect(r.status()).toBe(200);
+    const body = await r.json();
+    expect(body && typeof body).toBe('object');
+    const rows = Array.isArray(body) ? body : body.data ?? body.items ?? body.results;
+    if (rows !== undefined) expect(Array.isArray(rows)).toBe(true);
+    if (body.page !== undefined) expect(body.page).toBe(1);
+    if (body.pageSize !== undefined) expect(body.pageSize).toBe(10);
+  });
+
+  test('anonymous caller cannot read price-change configuration', async () => {
+    const r = await s.anon.get('/api/form-data/price-change');
+    expect([401, 403]).toContain(r.status());
+  });
+
+  test('invalid price-change paging never causes a server error', async () => {
+    const r = await s.ctx.get('/api/price-change?page=-1&pageSize=0');
+    expect(r.status()).toBeLessThan(500);
+    if (r.status() === 200) expect(await r.json()).toBeTruthy();
+  });
+});
+
+==========================================================================================
+FILE: .\tests\api\promotion-business-head-office-distribution.api.spec.ts
+==========================================================================================
+import { test, expect } from '@playwright/test';
+import { createSession, disposeSession, Session } from './api-helpers';
+
+let s: Session;
+test.beforeAll(async () => { s = await createSession(); });
+test.afterAll(async () => { await disposeSession(s); });
+
+async function getJson(path: string) {
+  const response = await s.ctx.get(path);
+  expect(response.status(), path).toBe(200);
+  expect(response.headers()['content-type'], path).toContain('json');
+  return response.json();
+}
+
+test.describe('Promotions', () => {
+  test('list is a valid paged envelope', async () => {
+    const body = await getJson('/api/promotion?page=1&pageSize=10');
+    expect(body.page).toBe(1);
+    expect(body.pageSize).toBe(10);
+    expect(typeof body.total).toBe('number');
+    expect(Array.isArray(body.data)).toBe(true);
+  });
+
+  test('form data contains all 12 promotion types, statuses and scheduling options', async () => {
+    const data = await getJson('/api/form-data/promotion');
+    expect(data.types).toHaveLength(12);
+    expect(new Set(data.types.map((x: any) => x.value)).size).toBe(12);
+    expect(data.types.filter((x: any) => x.class === 'product')).toHaveLength(8);
+    expect(data.types.filter((x: any) => x.class === 'order')).toHaveLength(4);
+    for (const type of data.types) {
+      expect(type.label).toBeTruthy();
+      expect(type.description).toBeTruthy();
+    }
+    expect(data.statuses.map((x: any) => x.value)).toEqual(expect.arrayContaining(['draft', 'scheduled', 'active', 'paused', 'expired', 'archived']));
+    expect(data.methods.map((x: any) => x.value)).toEqual(expect.arrayContaining(['automatic', 'code']));
+    expect(data.rewardKinds).toHaveLength(3);
+    expect(data.requirements).toHaveLength(3);
+    expect(data.audiences).toHaveLength(3);
+    expect(data.locationScopes).toHaveLength(4);
+    expect(data.participations).toHaveLength(2);
+    expect(data.fundings).toHaveLength(3);
+    const channelNames = data.channels.map((x: any) => String(x.name).toLowerCase());
+    expect(channelNames.some((x: string) => /pos|point of sale/.test(x))).toBe(true);
+    expect(channelNames.some((x: string) => /online/.test(x))).toBe(true);
+    expect(data.weekdays.map((x: any) => Number(x.value)).sort((a: number, b: number) => a - b)).toEqual([1, 2, 4, 8, 16, 32, 64]);
+  });
+
+  test('summary has non-negative active, scheduled, paused and draft counts', async () => {
+    const summary = await getJson('/api/promotion/summary');
+    for (const key of ['active', 'scheduled', 'paused', 'draft']) {
+      expect(typeof summary[key], key).toBe('number');
+      expect(summary[key], key).toBeGreaterThanOrEqual(0);
+    }
+  });
+
+  test('invalid promotion paging does not cause a server error', async () => {
+    const response = await s.ctx.get('/api/promotion?page=-1&pageSize=0');
+    expect(response.status()).toBeLessThan(500);
+    if (response.status() === 200) expect(await response.json()).toBeTruthy();
+  });
+});
+
+test.describe('Business settings', () => {
+  test('business form data contains countries, currencies, industries and location counts', async () => {
+    const data = await getJson('/api/form-data/business');
+    expect(data.countries).toHaveLength(6);
+    expect(data.industries.length).toBeGreaterThan(0);
+    expect(data.locationCounts.length).toBeGreaterThan(0);
+    expect(new Set(data.countries.map((x: any) => x.code))).toEqual(new Set(['AU', 'GB', 'NZ', 'CA', 'SG', 'EU']));
+    const au = data.countries.find((x: any) => x.code === 'AU');
+    const nz = data.countries.find((x: any) => x.code === 'NZ');
+    expect(au.currencyCode).toBe('AUD');
+    expect(au.businessNumberDigits).toBe(11);
+    expect(nz.currencyCode).toBe('NZD');
+    expect(nz.businessNumberDigits).toBe(13);
+    expect(data.industries.map((x: any) => x.name)).toEqual(expect.arrayContaining(['Grocery & Supermarket', 'Convenience Store']));
+  });
+
+  test('business references valid country, industry and location-count options', async () => {
+    const [business, form] = await Promise.all([getJson('/api/business'), getJson('/api/form-data/business')]);
+    expect(business.name).toBeTruthy();
+    expect(business.countryId).toBeTruthy();
+    expect(business.industryId).toBeTruthy();
+    expect(business.locationCountId).toBeTruthy();
+    expect(form.countries.some((x: any) => x.id === business.countryId)).toBe(true);
+    expect(form.industries.some((x: any) => x.id === business.industryId)).toBe(true);
+    expect(form.locationCounts.some((x: any) => x.id === business.locationCountId)).toBe(true);
+    const businessName = String(business.name).toLowerCase();
+    if (/(grocery|mart)/.test(businessName) && /general retail/i.test(business.industryName || '')) {
+      test.info().annotations.push({ type: 'configuration-review', description: 'Business name suggests grocery/mart while industry is General Retail; confirm this is intentional.' });
+    }
+    if (business.countryId === form.countries.find((x: any) => x.code === 'AU')?.id && business.businessNumber) {
+      expect(String(business.businessNumber).replace(/\D/g, '')).toHaveLength(11);
+    }
+  });
+});
+
+test.describe('Head office reads', () => {
+  const lists = [
+    ['/api/location?page=1&pageSize=10', 'location'],
+    ['/api/company?page=1&pageSize=10', 'company'],
+    ['/api/franchisee?page=1&pageSize=10', 'franchisee'],
+    ['/api/location-group?page=1&pageSize=10', 'location group'],
+  ] as const;
+
+  for (const [path, resource] of lists) {
+    test(`${resource} list has a valid paged response`, async () => {
+      const body = await getJson(path);
+      expect(body.page).toBe(1);
+      expect(body.pageSize).toBe(10);
+      expect(typeof body.total).toBe('number');
+      expect(Array.isArray(body.data)).toBe(true);
+    });
+  }
+
+  test('head-office form data has valid group, franchise and compliance options', async () => {
+    const data = await getJson('/api/form-data/head-office');
+    expect(Array.isArray(data.locations)).toBe(true);
+    expect(Array.isArray(data.locationGroups)).toBe(true);
+    expect(data.groupKinds.map((x: any) => x.value)).toEqual(expect.arrayContaining(['price_zone', 'region', 'store_format', 'franchise_group', 'custom']));
+    expect(data.franchiseeStatuses.map((x: any) => x.value)).toEqual(expect.arrayContaining(['onboarding', 'active', 'suspended', 'terminated']));
+    expect(data.supplyModels.map((x: any) => x.value)).toEqual(expect.arrayContaining(['head_office_only', 'head_office_and_approved', 'approved_only']));
+    expect(data.complianceItems).toHaveLength(8);
+    expect(new Set(data.complianceItems.map((x: any) => x.code)).size).toBe(8);
+    for (const item of data.complianceItems) {
+      expect(item.label).toBeTruthy();
+      expect(typeof item.expires).toBe('boolean');
+      expect(typeof item.optional).toBe('boolean');
+    }
+  });
+});
+
+test.describe('Price book reads', () => {
+  test('price-book list has a valid paged response', async () => {
+    const body = await getJson('/api/price-book?page=1&pageSize=10');
+    expect(body.page).toBe(1);
+    expect(body.pageSize).toBe(10);
+    expect(typeof body.total).toBe('number');
+    expect(Array.isArray(body.data)).toBe(true);
+  });
+
+  test('invalid price-book paging does not cause a server error', async () => {
+    const response = await s.ctx.get('/api/price-book?page=-1&pageSize=0');
+    expect(response.status()).toBeLessThan(500);
+    if (response.status() === 200) expect(await response.json()).toBeTruthy();
+  });
+});
+
+test.describe('Data distribution', () => {
+  test('distribution form data contains location, data-type, mode, audience and state options', async () => {
+    const data = await getJson('/api/form-data/distribution');
+    expect(Array.isArray(data.locations)).toBe(true);
+    expect(Array.isArray(data.locationGroups)).toBe(true);
+    expect(data.dataTypes.map((x: any) => x.value)).toEqual(expect.arrayContaining(['categories', 'brands', 'suppliers', 'products']));
+    expect(data.modes.map((x: any) => x.value)).toEqual(expect.arrayContaining(['automatic', 'manual']));
+    expect(data.audiences).toHaveLength(4);
+    expect(data.states.length).toBeGreaterThan(0);
+    expect(data.triggers.length).toBeGreaterThan(0);
+  });
+
+  test('settings match the supplied UAT distribution policy and have consistent options', async () => {
+    const settings = await getJson('/api/distribution/settings');
+    expect(settings.isEnabled).toBe(true);
+    expect(settings.mode).toBe('automatic');
+    expect(settings.sendToNewLocations).toBe(true);
+    expect(settings.types.map((x: any) => x.dataType)).toEqual(expect.arrayContaining(['categories', 'brands', 'suppliers', 'products']));
+    expect(new Set(settings.types.map((x: any) => x.dataType)).size).toBe(settings.types.length);
+    for (const row of settings.types) {
+      for (const key of ['isEnabled', 'sendToHeadOffice', 'sendToTrading', 'sendToFranchise'])
+        expect(typeof row[key], `${row.dataType}.${key}`).toBe('boolean');
+    }
+    const suppliers = settings.types.find((x: any) => x.dataType === 'suppliers');
+    expect(suppliers.sendToFranchise).toBe(false);
+    for (const type of ['categories', 'brands', 'products']) {
+      const row = settings.types.find((x: any) => x.dataType === type);
+      expect(row.sendToHeadOffice).toBe(true);
+      expect(row.sendToTrading).toBe(true);
+      expect(row.sendToFranchise).toBe(true);
+    }
+  });
+
+  test('distribution overview totals and per-location counts are valid and reconcile', async () => {
+    const overview = await getJson('/api/distribution/overview');
+    expect(typeof overview.isEnabled).toBe('boolean');
+    expect(['automatic', 'manual']).toContain(overview.mode);
+    expect(overview.totals).toBeTruthy();
+    for (const key of ['synced', 'pending', 'off']) {
+      expect(Number.isFinite(overview.totals[key]), key).toBe(true);
+      expect(overview.totals[key]).toBeGreaterThanOrEqual(0);
+    }
+    expect(Array.isArray(overview.locations)).toBe(true);
+    expect(overview.locationsUpToDate).toBeLessThanOrEqual(overview.locations.length);
+    const aggregate = { synced: 0, pending: 0, off: 0 };
+    for (const location of overview.locations) {
+      expect(location.counts).toBeTruthy();
+      for (const key of ['synced', 'pending', 'off']) expect(Number.isFinite(location.counts[key]), key).toBe(true);
+      const totalForLocation = location.counts.synced + location.counts.pending + location.counts.off;
+      expect(totalForLocation).toBeGreaterThanOrEqual(0);
+      for (const key of ['synced', 'pending', 'off'] as const) aggregate[key] += location.counts[key];
+      expect(Array.isArray(location.types)).toBe(true);
+    }
+    expect(aggregate).toEqual(overview.totals);
+  });
+});
+
+const anonymousReads = [
+  ['/api/promotion?page=1&pageSize=10', 'promotion list'],
+  ['/api/form-data/promotion', 'promotion form data'],
+  ['/api/promotion/summary', 'promotion summary'],
+  ['/api/business', 'business settings'],
+  ['/api/form-data/business', 'business form data'],
+  ['/api/location?page=1&pageSize=10', 'location list'],
+  ['/api/company?page=1&pageSize=10', 'company list'],
+  ['/api/franchisee?page=1&pageSize=10', 'franchisee list'],
+  ['/api/location-group?page=1&pageSize=10', 'location-group list'],
+  ['/api/form-data/head-office', 'head-office form data'],
+  ['/api/price-book?page=1&pageSize=10', 'price-book list'],
+  ['/api/form-data/distribution', 'distribution form data'],
+  ['/api/distribution/settings', 'distribution settings'],
+  ['/api/distribution/overview', 'distribution overview'],
+] as const;
+
+for (const [path, resource] of anonymousReads) {
+  test(`anonymous caller cannot read ${resource}`, async () => {
+    const response = await s.anon.get(path);
+    expect([401, 403]).toContain(response.status());
+  });
+}
+
+==========================================================================================
+FILE: .\tests\api\account-stock-purchasing.api.spec.ts
+==========================================================================================
+import { test, expect } from '@playwright/test';
+import { createSession, disposeSession, Session } from './api-helpers';
+
+let s: Session;
+test.beforeAll(async () => { s = await createSession(); });
+test.afterAll(async () => { await disposeSession(s); });
+
+test.describe('Account and stock adjustment APIs', () => {
+  test('account/me returns account, business, location and permission data', async () => {
+    const r = await s.ctx.get('/api/account/me');
+    expect(r.status()).toBe(200);
+    const me = await r.json();
+    for (const key of ['userId', 'email', 'businessId', 'businessName', 'locationId', 'locationName', 'industry'])
+      expect(me).toHaveProperty(key);
+    expect(me.industry).toHaveProperty('code');
+    expect(Array.isArray(me.permissions)).toBe(true);
+    expect(Array.isArray(me.locations)).toBe(true);
+    for (const permission of ['product.view', 'inventory.view', 'supplier.view', 'customer.view'])
+      expect(me.permissions).toContain(permission);
+  });
+
+  test('stock-adjustment list has a valid paged envelope', async () => {
+    const r = await s.ctx.get('/api/stock-adjustment?page=1&pageSize=10');
+    expect(r.status()).toBe(200);
+    const body = await r.json();
+    expect(body.page).toBe(1);
+    expect(body.pageSize).toBe(10);
+    expect(typeof body.total).toBe('number');
+    expect(Array.isArray(body.data)).toBe(true);
+  });
+
+  test('stock-adjustment form data exposes all adjustment option groups', async () => {
+    const r = await s.ctx.get('/api/form-data/stock-adjustment');
+    expect(r.status()).toBe(200);
+    const data = await r.json();
+    for (const key of ['locations', 'types', 'statuses', 'addReasons', 'removeReasons', 'statusReasons', 'batchReasons', 'areaReasons', 'areas', 'batchDateTypes', 'documentTypes'])
+      expect(Array.isArray(data[key]), key).toBe(true);
+    expect(data.types.map((x: any) => x.value)).toEqual(expect.arrayContaining(['add', 'remove', 'status', 'batch', 'area']));
+    expect(data.statuses.map((x: any) => x.value)).toEqual(expect.arrayContaining(['sellable', 'damaged', 'quarantine']));
+    expect(data.batchDateTypes.map((x: any) => x.value)).toEqual(expect.arrayContaining(['best_before', 'use_by', 'expiry', 'packed_on', 'sell_by']));
+  });
+
+  test('invalid stock-adjustment paging is rejected or normalized without a server error', async () => {
+    const r = await s.ctx.get('/api/stock-adjustment?page=-1&pageSize=0');
+    expect(r.status()).toBeLessThan(500);
+    if (r.status() === 200) {
+      const body = await r.json();
+      expect(typeof body.page).toBe('number');
+      expect(typeof body.pageSize).toBe('number');
+      expect(Array.isArray(body.data)).toBe(true);
+    }
+  });
+});
+
+test.describe('Purchasing read APIs', () => {
+  const lists = [
+    ['/api/supplier?page=1&pageSize=10', 'Suppliers'],
+    ['/api/purchase-order?page=1&pageSize=10', 'Purchase orders'],
+    ['/api/goods-receipt?page=1&pageSize=10', 'Goods receipts'],
+    ['/api/supplier-invoice?page=1&pageSize=10', 'Supplier invoices'],
+  ] as const;
+
+  for (const [path, name] of lists) {
+    test(`${name} list endpoint returns a successful JSON response`, async () => {
+      const r = await s.ctx.get(path);
+      expect(r.status(), path).toBe(200);
+      const body = await r.json();
+      expect(body && typeof body).toBe('object');
+      const rows = Array.isArray(body) ? body : body.data ?? body.items ?? body.results;
+      if (rows !== undefined) expect(Array.isArray(rows), path).toBe(true);
+      if (body.page !== undefined) expect(body.page, path).toBe(1);
+      if (body.pageSize !== undefined) expect(body.pageSize, path).toBe(10);
+    });
+  }
+
+  test('purchasing form-data endpoint returns a JSON configuration object', async () => {
+    const r = await s.ctx.get('/api/form-data/purchasing');
+    expect(r.status()).toBe(200);
+    const body = await r.json();
+    expect(body && typeof body).toBe('object');
+    expect(Array.isArray(body.locations)).toBe(true);
+    expect(body.locations.length).toBeGreaterThan(0);
+  });
+
+  test('supplier invoice summary exposes numeric totals', async () => {
+    const r = await s.ctx.get('/api/supplier-invoice/summary');
+    expect(r.status()).toBe(200);
+    const body = await r.json();
+    expect(body && typeof body).toBe('object');
+    expect(Object.keys(body).length).toBeGreaterThan(0);
+    for (const [key, value] of Object.entries(body))
+      if (typeof value === 'number') expect(Number.isFinite(value), key).toBe(true);
+  });
+
+  for (const [path, name] of [
+    ['/api/supplier?page=1&pageSize=10', 'suppliers'],
+    ['/api/purchase-order?page=1&pageSize=10', 'purchase orders'],
+    ['/api/goods-receipt?page=1&pageSize=10', 'goods receipts'],
+    ['/api/supplier-invoice?page=1&pageSize=10', 'supplier invoices'],
+    ['/api/form-data/purchasing', 'purchasing form data'],
+    ['/api/supplier-invoice/summary', 'supplier invoice summary'],
+  ] as const) {
+    test(`anonymous caller cannot read ${name}`, async () => {
+      const r = await s.anon.get(path);
+      expect([401, 403]).toContain(r.status());
+    });
+  }
+
+  for (const [path, name] of [
+    ['/api/supplier', 'suppliers'],
+    ['/api/purchase-order', 'purchase orders'],
+    ['/api/goods-receipt', 'goods receipts'],
+    ['/api/supplier-invoice', 'supplier invoices'],
+  ] as const) {
+    test(`invalid ${name} pagination never causes a server error`, async () => {
+      const r = await s.ctx.get(`${path}?page=-1&pageSize=0`);
+      expect(r.status()).toBeLessThan(500);
+      if (r.status() === 200) expect(await r.json()).toBeTruthy();
+    });
+  }
+});
+
+==========================================================================================
+FILE: .\tests\api\customer-loyalty-gift-card.api.spec.ts
+==========================================================================================
+import { test, expect } from '@playwright/test';
+import { createSession, disposeSession, Session } from './api-helpers';
+
+let s: Session;
+test.beforeAll(async () => { s = await createSession(); });
+test.afterAll(async () => { await disposeSession(s); });
+
+function listItems(body: any): any[] | undefined {
+  if (Array.isArray(body)) return body;
+  for (const key of ['data', 'items', 'results', 'rows'])
+    if (Array.isArray(body?.[key])) return body[key];
+  return undefined;
+}
+
+async function expectJson200(path: string) {
+  const response = await s.ctx.get(path);
+  expect(response.status(), path).toBe(200);
+  expect(response.headers()['content-type'], path).toContain('json');
+  return response.json();
+}
+
+test.describe('Customer management reads', () => {
+  test('customer list supports paging and has a JSON list or envelope', async () => {
+    const body = await expectJson200('/api/customer?page=1&pageSize=10');
+    expect(body && typeof body).toBe('object');
+    const items = listItems(body);
+    expect(items, 'customer list array').toBeDefined();
+    if (body.page !== undefined) expect(body.page).toBe(1);
+    if (body.pageSize !== undefined) expect(body.pageSize).toBe(10);
+  });
+
+  test('customer search query is accepted without a server error', async () => {
+    const response = await s.ctx.get('/api/customer?page=1&pageSize=10&search=qa-no-match-unique');
+    expect(response.status()).toBeLessThan(500);
+    if (response.status() === 200) {
+      const body = await response.json();
+      expect(body && typeof body).toBe('object');
+      const items = listItems(body);
+      if (items) expect(items.every((item: any) => item && typeof item === 'object')).toBe(true);
+    }
+  });
+
+  test('customer form data includes groups, locations and supported countries', async () => {
+    const data = await expectJson200('/api/form-data/customer');
+    expect(data && typeof data).toBe('object');
+    expect(Array.isArray(data.customerGroups ?? data.groups)).toBe(true);
+    expect(Array.isArray(data.locations)).toBe(true);
+    expect(data.locations.length).toBeGreaterThan(0);
+    const countries = data.countries ?? data.supportedCountries;
+    expect(Array.isArray(countries)).toBe(true);
+    const countryValues = countries.map((x: any) => String(x.value ?? x.code ?? x.name ?? x.label).toLowerCase());
+    for (const country of ['australia', 'canada', 'new zealand', 'singapore', 'united kingdom'])
+      expect(countryValues.some((v: string) => v.includes(country)), country).toBe(true);
+  });
+
+  test('invalid customer paging never returns a server error', async () => {
+    const response = await s.ctx.get('/api/customer?page=-1&pageSize=0');
+    expect(response.status()).toBeLessThan(500);
+    if (response.status() === 200) expect(await response.json()).toBeTruthy();
+  });
+});
+
+test.describe('Loyalty reads', () => {
+  test('loyalty form data returns a JSON configuration object', async () => {
+    const data = await expectJson200('/api/form-data/loyalty');
+    expect(data && typeof data).toBe('object');
+    expect(Object.keys(data).length).toBeGreaterThan(0);
+  });
+
+  test('loyalty overview returns a JSON metrics object', async () => {
+    const data = await expectJson200('/api/loyalty/overview');
+    expect(data && typeof data).toBe('object');
+    expect(Object.keys(data).length).toBeGreaterThan(0);
+    for (const [key, value] of Object.entries(data))
+      if (typeof value === 'number') expect(Number.isFinite(value), key).toBe(true);
+  });
+
+  test('loyalty program endpoint returns a JSON program/configuration', async () => {
+    const data = await expectJson200('/api/loyalty/program');
+    expect(data && typeof data).toBe('object');
+    expect(Object.keys(data).length).toBeGreaterThan(0);
+  });
+
+  test('loyalty member list has a valid paged list response', async () => {
+    const data = await expectJson200('/api/loyalty-member?page=1&pageSize=10');
+    expect(data && typeof data).toBe('object');
+    expect(listItems(data)).toBeDefined();
+    if (data.page !== undefined) expect(data.page).toBe(1);
+    if (data.pageSize !== undefined) expect(data.pageSize).toBe(10);
+  });
+
+  test('invalid loyalty member paging never returns a server error', async () => {
+    const response = await s.ctx.get('/api/loyalty-member?page=-1&pageSize=0');
+    expect(response.status()).toBeLessThan(500);
+    if (response.status() === 200) expect(await response.json()).toBeTruthy();
+  });
+});
+
+test.describe('Gift card reads', () => {
+  test('gift card form data returns configuration and designs', async () => {
+    const data = await expectJson200('/api/form-data/gift-card');
+    expect(data && typeof data).toBe('object');
+    expect(Object.keys(data).length).toBeGreaterThan(0);
+  });
+
+  test('gift card list has a valid paged list response', async () => {
+    const data = await expectJson200('/api/gift-card?page=1&pageSize=10');
+    expect(data && typeof data).toBe('object');
+    expect(listItems(data)).toBeDefined();
+    if (data.page !== undefined) expect(data.page).toBe(1);
+    if (data.pageSize !== undefined) expect(data.pageSize).toBe(10);
+  });
+
+  test('gift card summary returns finite numeric metrics', async () => {
+    const data = await expectJson200('/api/gift-card/summary');
+    expect(data && typeof data).toBe('object');
+    expect(Object.keys(data).length).toBeGreaterThan(0);
+    for (const [key, value] of Object.entries(data))
+      if (typeof value === 'number') expect(Number.isFinite(value), key).toBe(true);
+  });
+
+  test('invalid gift card paging never returns a server error', async () => {
+    const response = await s.ctx.get('/api/gift-card?page=-1&pageSize=0');
+    expect(response.status()).toBeLessThan(500);
+    if (response.status() === 200) expect(await response.json()).toBeTruthy();
+  });
+});
+
+const protectedReads = [
+  ['/api/customer?page=1&pageSize=10', 'customer list'],
+  ['/api/form-data/customer', 'customer form data'],
+  ['/api/form-data/loyalty', 'loyalty form data'],
+  ['/api/loyalty/overview', 'loyalty overview'],
+  ['/api/loyalty/program', 'loyalty program'],
+  ['/api/loyalty-member?page=1&pageSize=10', 'loyalty member list'],
+  ['/api/form-data/gift-card', 'gift card form data'],
+  ['/api/gift-card?page=1&pageSize=10', 'gift card list'],
+  ['/api/gift-card/summary', 'gift card summary'],
+] as const;
+
+for (const [path, name] of protectedReads) {
+  test(`anonymous caller cannot read ${name}`, async () => {
+    const response = await s.anon.get(path);
+    expect([401, 403]).toContain(response.status());
+  });
+}

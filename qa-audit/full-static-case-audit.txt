@@ -1,0 +1,208 @@
+﻿POSAPT RETAIL ADMIN - FULL STATIC TEST AUDIT
+Date: 12/15/2026 18:02:47
+
+===== DISCOVERED TEST CASES =====
+Total discovered: 1417
+
+api: 701
+desktop-chrome: 143
+firefox: 143
+laptop: 143
+mobile: 143
+setup: 1
+tablet: 143
+
+===== SPEC FILES IN TEST LIST =====
+Unique spec files listed: 39
+ΓÇ║ a11y.spec.ts
+ΓÇ║ api\account-stock-purchasing.api.spec.ts
+ΓÇ║ api\auth.api.spec.ts
+ΓÇ║ api\crud.api.spec.ts
+ΓÇ║ api\customer-loyalty-gift-card.api.spec.ts
+ΓÇ║ api\discover.api.spec.ts
+ΓÇ║ api\financial-invariants.api.spec.ts
+ΓÇ║ api\form-data.api.spec.ts
+ΓÇ║ api\label-price-change.api.spec.ts
+ΓÇ║ api\missing-detail.api.spec.ts
+ΓÇ║ api\modules-deep.api.spec.ts
+ΓÇ║ api\modules-smoke.api.spec.ts
+ΓÇ║ api\mutation-gate.api.spec.ts
+ΓÇ║ api\payroll-staff-settings-device.api.spec.ts
+ΓÇ║ api\product.api.spec.ts
+ΓÇ║ api\promotion-business-head-office-distribution.api.spec.ts
+ΓÇ║ api\registration.api.spec.ts
+ΓÇ║ api\registration.flow.api.spec.ts
+ΓÇ║ auth.spec.ts
+ΓÇ║ crud.spec.ts
+ΓÇ║ discover.spec.ts
+ΓÇ║ modules\00-environment-account.spec.ts
+ΓÇ║ modules\01-business-locations.spec.ts
+ΓÇ║ modules\02-staff-roles.spec.ts
+ΓÇ║ modules\03-products.spec.ts
+ΓÇ║ modules\04-product-fields-labels.spec.ts
+ΓÇ║ modules\05-inventory.spec.ts
+ΓÇ║ modules\06-suppliers-purchasing.spec.ts
+ΓÇ║ modules\07-price-management.spec.ts
+ΓÇ║ modules\08-pos-devices.spec.ts
+ΓÇ║ modules\09-customers.spec.ts
+ΓÇ║ modules\10-promotions.spec.ts
+ΓÇ║ modules\11-loyalty-giftcards.spec.ts
+ΓÇ║ modules\12-head-office-distribution.spec.ts
+ΓÇ║ modules\13-payroll.spec.ts
+ΓÇ║ modules\14-settings-tax-units-reporting.spec.ts
+ΓÇ║ module-ui.spec.ts
+ΓÇ║ registration.ui.spec.ts
+ΓÇ║ responsive.spec.ts
+
+===== FOCUSED TESTS =====
+Focused test declarations: 0
+
+===== SKIP / FIXME / FAIL DECLARATIONS =====
+Declarations found: 76
+D:\retail-admin-tests\retail-admin-tests\tests\crud.spec.ts:10: test.skip(!mutationsEnabled, 'Non-product UI mutations are disabled by the UAT read-only policy.');
+D:\retail-admin-tests\retail-admin-tests\tests\crud.spec.ts:54: test.skip(m.canDelete === false, 'delete disabled for this module');
+D:\retail-admin-tests\retail-admin-tests\tests\module-ui.spec.ts:18: test.skip(!(await link.count()), `no sidebar link matching ${m.ui} - user may lack access or label differs`);
+D:\retail-admin-tests\retail-admin-tests\tests\module-ui.spec.ts:40: test.skip(!(await link.count()), 'no sidebar link');
+D:\retail-admin-tests\retail-admin-tests\tests\module-ui.spec.ts:44: test.skip(!(await add.count()), 'module has no add button (read-only or different wording)');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:28: test.skip(!ok, 'registration page not found - tell me its URL');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:33: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:39: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:47: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:54: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:56: test.skip(!(await email.count()), 'email is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:62: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:64: test.skip(!(await email.count()), 'email is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:72: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:87: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:90: test.skip(count === 0, 'current registration step declares no native required fields');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:109: test.skip(exercised === 0, 'no required field can be emptied in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:113: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:115: test.skip(!(await password.count()), 'password is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:121: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:123: test.skip(!(await password.count()), 'password is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:125: test.skip(minLength <= 1, 'registration password has no native minimum-length constraint to verify');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:131: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:133: test.skip(!(await password.count()), 'password is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:135: test.skip(maxLength < 1, 'registration password has no native maximum-length constraint');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:142: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:144: test.skip(!(await phone.count()), 'phone is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:150: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:152: test.skip(!(await name.count()), 'name is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:158: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:160: test.skip(!(await terms.count()), 'terms checkbox is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:167: test.skip(!(await openRegistration(page)), 'registration page not found');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:169: test.skip(await passwordFields.count() < 2, 'password confirmation is not visible in the current registration step');
+D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts:177: test.skip(!(await submit.count()), 'no registration submit control in the current step');
+D:\retail-admin-tests\retail-admin-tests\tests\responsive.spec.ts:37: test.skip(!isMobile, 'mobile only');
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:26: test.skip(missing, `${base} not found - fix the path`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:32: test.skip(missing, `${base} not found - fix the path`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:39: test.skip(missing, `${base} not found`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:47: test.skip(missing, `${base} not found`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:48: test.skip(!mutationsEnabled, 'Non-product module mutations are disabled by the UAT read-only policy.');
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:56: test.skip(!id, 'no id from create');
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:62: test.skip(!id, 'no id from create');
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:63: test.skip(!mutationsEnabled, 'Non-product module mutations are disabled by the UAT read-only policy.');
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:74: test.skip(missing, `${base} not found`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:81: test.skip(missing, `${base} not found`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:88: test.skip(missing, `${base} not found`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:94: test.skip(!id || m.canDelete === false, 'no id or delete disabled');
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:95: test.skip(!mutationsEnabled, 'Non-product module mutations are disabled by the UAT read-only policy.');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts:40: test.skip(!path, 'no 200 endpoint yet');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts:52: test.skip(!path, 'no 200 endpoint yet');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts:57: test.skip(!path || !body || typeof body.pageSize !== 'number', 'not a paged endpoint');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts:67: test.skip(!path || !list || !list.length || !list[0].id, 'no records with id to open');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts:70: test.skip(r.status() === 404 || r.status() === 405, `GET ${base()}/{id} not available - find real detail URL in DevTools`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts:76: test.skip(!path, 'no 200 endpoint yet');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts:83: test.skip(!path, 'no 200 endpoint yet');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts:41: test.skip(!path, `no endpoint found for ${m.key} - add the real path to modules.registry.ts`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts:49: test.skip(!path, 'no endpoint found');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts:58: test.skip(!path, 'no endpoint found');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts:64: test.skip(!path, 'no endpoint found');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts:72: test.skip(!path, 'no endpoint found');
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts:79: test.skip(!path, 'no endpoint found');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:163: test.skip(res.status() === 404, 'GET /api/product/{id} not found - send me the real detail URL');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:218: test.skip(process.env.ALLOW_PRODUCT_MUTATIONS !== 'true' || process.env.RUN_PRODUCT_LIFECYCLE !== 'true', 'Run npm run test:products after confirming disposable UAT product routes and payloads.');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:219: test.skip(!fs.existsSync(createFile) || !fs.existsSync(updateFile), 'Provide confirmed create/update request payloads in config/.');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:254: test.skip(!id || !fs.existsSync(updateFile), 'no id or product.update.json');
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:278: test.skip(!id, 'no id');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:20: test.skip(process.env.ALLOW_REGISTRATION_FLOW !== 'true', 'Registration creates a persistent UAT business. Set ALLOW_REGISTRATION_FLOW=true only for an approved disposable registration account.');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:21: test.skip(!email, 'Set REG_EMAIL to an approved, unused UAT registration test address.');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:51: test.skip(!code, 'REG_CODE not set - check the inbox, set it in .env, run again');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:64: test.skip(!regToken, 'no registration token');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:65: test.skip(!password || !abn, 'Set REG_PASSWORD and a valid, unused REG_ABN for the approved disposable registration account.');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:95: test.skip(!registered, 'registration did not complete');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:102: test.skip(!registered, 'registration did not complete');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:108: test.skip(!registered, 'registration did not complete');
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:121: test.skip(!registered, 'registration did not complete');
+D:\retail-admin-tests\retail-admin-tests\tests\api\swagger-smoke.api.spec.ts:15: test.skip(endpoints.length === 0, 'api-endpoints.json missing - run discover first');
+
+===== ASSERTION INVENTORY =====
+Assertion-related source matches: 623
+97 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\payroll-staff-settings-device.api.spec.ts
+96 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\promotion-business-head-office-distribution.api.spec.ts
+64 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts
+43 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\customer-loyalty-gift-card.api.spec.ts
+38 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\form-data.api.spec.ts
+36 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\label-price-change.api.spec.ts
+36 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\account-stock-purchasing.api.spec.ts
+31 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts
+25 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\auth.api.spec.ts
+23 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts
+21 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\missing-detail.api.spec.ts
+20 matches: D:\retail-admin-tests\retail-admin-tests\tests\registration.ui.spec.ts
+16 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts
+10 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\financial-invariants.api.spec.ts
+10 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts
+9 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\modules-deep.api.spec.ts
+7 matches: D:\retail-admin-tests\retail-admin-tests\tests\module-ui.spec.ts
+7 matches: D:\retail-admin-tests\retail-admin-tests\tests\auth.spec.ts
+5 matches: D:\retail-admin-tests\retail-admin-tests\tests\crud.spec.ts
+5 matches: D:\retail-admin-tests\retail-admin-tests\tests\modules\module-runner.ts
+5 matches: D:\retail-admin-tests\retail-admin-tests\tests\responsive.spec.ts
+4 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\mutation-gate.api.spec.ts
+3 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\discover.api.spec.ts
+3 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\api-helpers.ts
+2 matches: D:\retail-admin-tests\retail-admin-tests\tests\helpers.ts
+2 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\swagger-smoke.api.spec.ts
+1 matches: D:\retail-admin-tests\retail-admin-tests\tests\a11y.spec.ts
+1 matches: D:\retail-admin-tests\retail-admin-tests\tests\auth.setup.ts
+1 matches: D:\retail-admin-tests\retail-admin-tests\tests\api\api-modules.config.ts
+1 matches: D:\retail-admin-tests\retail-admin-tests\tests\modules.config.ts
+1 matches: D:\retail-admin-tests\retail-admin-tests\tests\discover.spec.ts
+
+===== HTTP MUTATION INVENTORY =====
+HTTP mutation calls found: 34
+D:\retail-admin-tests\retail-admin-tests\tests\api\api-helpers.ts:33: return ctx.post('/api/account/login', { data });
+D:\retail-admin-tests\retail-admin-tests\tests\api\auth.api.spec.ts:61: const res = await anon.post('/api/account/login', { data: body });
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:49: const res = await s.ctx.post(base, { data: m.create });
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:64: let res = await s.ctx.put(`${base}/${id}`, { data: { ...m.update, id } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:65: if (res.status() === 405) res = await s.ctx.patch(`${base}/${id}`, { data: m.update });
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:75: const res = await s.ctx.post(base, { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:89: const res = await s.anon.post(base, { data: m.create });
+D:\retail-admin-tests\retail-admin-tests\tests\api\crud.api.spec.ts:96: const res = await s.ctx.delete(`${base}/${id}`);
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts:66: const r = await s.ctx.post(collection, { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\modules-smoke.api.spec.ts:74: const r = await s.anon.post(collection, { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:184: const res = await s.ctx.post('/api/product', { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:191: const res = await s.ctx.post('/api/product', {
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:199: const res = await s.anon.post('/api/product', { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:230: const cleanup = await s.ctx.delete(url);
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:240: const res = await s.ctx.post(collection, { data: payload });
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:256: const res = await s.ctx.put(itemUrl(id!), { data: { ...load(updateFile), id } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:264: const res = await s.ctx.post(collection, { data: duplicatePayload });
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:271: const cleanup = await s.ctx.delete(item.replace('{id}', encodeURIComponent(String(dup))));
+D:\retail-admin-tests\retail-admin-tests\tests\api\product.api.spec.ts:280: const res = await s.ctx.delete(item.replace('{id}', encodeURIComponent(id!)));
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:71: const r = await anon.post('/api/account/register/email', { data: body });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:77: const r = await anon.post('/api/account/register/email', { data: { email: creds().email } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:94: const r = await anon.post('/api/account/register/verify', { data: body });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:110: const r = await anon.post('/api/account/register', { data: payload() });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:115: const r = await anon.post('/api/account/register', { data: { ...payload(), registrationToken: 'not.a.token' } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:120: const r = await anon.post('/api/account/register', { data: { ...payload(), registrationToken: s.token } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.api.spec.ts:130: const r = await anon.post('/api/account/register', { data: {} });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:36: const r = await anon.post('/api/account/register/email', { data: { email } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:45: const r = await anon.post('/api/account/register/verify', { data: { email, code: '000000' } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:52: const r = await anon.post('/api/account/register/verify', { data: { email, code } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:76: const r = await anon.post('/api/account/register', { data: payload });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:96: const r = await anon.post('/api/account/register', { data: { registrationToken: regToken, fullName: 'Dup', password, businessName: 'Dup', tradingName: 'Dup', businessNumber: abn, phone: '432123456', industryId: form.industries[0].id, locationCountId: form.locationCounts[0].id, countryId: form.countries[0].id, locationName: 'Dup', locationPhone: '432123456', street: '1 A St', suburb: 'B', state: 'VIC', postcode: '3123' } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:103: const r = await anon.post('/api/account/register/verify', { data: { email, code } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:109: const r = await anon.post('/api/account/login', { data: { email, password, deviceToken: process.env.DEVICE_TOKEN } });
+D:\retail-admin-tests\retail-admin-tests\tests\api\registration.flow.api.spec.ts:122: const r = await anon.post('/api/account/register/email', { data: { email } });
