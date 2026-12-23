@@ -1,9 +1,8 @@
-
 {
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Retail Admin - UAT Chrome",
+      "name": "POSAPT UAT - Google Chrome",
       "type": "chrome",
       "request": "launch",
       "url": "https://uatretailadmin.posapt.au/login",
@@ -13,14 +12,14 @@
       ]
     },
     {
-      "name": "Playwright: Debug Chrome",
+      "name": "Playwright - Debug Desktop Chrome",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/retail-admin-tests/node_modules/@playwright/test/cli.js",
       "args": [
         "test",
         "--project=desktop-chrome",
-        "--debug"
+        "--debug=inspector"
       ],
       "cwd": "${workspaceFolder}/retail-admin-tests",
       "console": "integratedTerminal",
@@ -34,14 +33,14 @@
       }
     },
     {
-      "name": "Playwright: Debug API",
+      "name": "Playwright - Debug API",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/retail-admin-tests/node_modules/@playwright/test/cli.js",
       "args": [
         "test",
         "--project=api",
-        "--debug"
+        "--debug=inspector"
       ],
       "cwd": "${workspaceFolder}/retail-admin-tests",
       "console": "integratedTerminal",
@@ -55,15 +54,15 @@
       }
     },
     {
-      "name": "Playwright: Debug Current Test",
+      "name": "Playwright - Debug Current Test",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/retail-admin-tests/node_modules/@playwright/test/cli.js",
       "args": [
         "test",
         "--project=desktop-chrome",
-        "--debug",
-        "${file}"
+        "${file}",
+        "--debug=inspector"
       ],
       "cwd": "${workspaceFolder}/retail-admin-tests",
       "console": "integratedTerminal",

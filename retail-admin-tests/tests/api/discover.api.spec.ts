@@ -6,10 +6,32 @@ const SWAGGER_PATHS = ['/swagger/v1/swagger.json', '/swagger/swagger.json', '/op
 
 // Resource names derived from the account permissions (brand.view -> brands etc.)
 const CANDIDATES = [
-  'brands', 'categories', 'customers', 'customer-accounts', 'gift-cards', 'head-office', 'inventory',
-  'locations', 'loyalty', 'metal-prices', 'price-changes', 'product', 'promotions', 'purchasing',
-  'purchase-orders', 'recalls', 'reports', 'roles', 'sales', 'store-credits', 'suppliers', 'users',
-  'payroll', 'account/me', 'account/profile',
+  "brand",
+  "brands",
+  "category",
+  "categories",
+  "customer",
+  "customers",
+  "supplier",
+  "suppliers",
+  "promotion",
+  "promotions",
+  "role",
+  "roles",
+  "user",
+  "users",
+  "product",
+  "account/me",
+  "account/profile",
+  "purchase-order",
+  "goods-receipt",
+  "supplier-invoice",
+  "loyalty-program",
+  "loyalty-member",
+  "gift-card",
+  "employee",
+  "roster-shift",
+  "time-entry"
 ];
 
 test.describe('API discovery', () => {
