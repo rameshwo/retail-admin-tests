@@ -1,8 +1,13 @@
 ﻿{
   "servers": {
     "playwright": {
-      "type": "http",
-      "url": "http://localhost:8931/mcp"
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "@playwright/mcp@latest",
+        "--extension"
+      ]
     }
   }
 }
