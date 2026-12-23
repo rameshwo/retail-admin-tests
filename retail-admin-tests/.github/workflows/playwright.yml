@@ -1,4 +1,4 @@
-﻿name: POSAPT Retail Admin - Playwright QA
+name: POSAPT Retail Admin - Playwright QA
 
 on:
   push:
@@ -15,7 +15,7 @@ jobs:
     env:
       CI: "true"
       BASE_URL: https://uatretailadmin.posapt.au
-      API_URL: https://uatrposapi.posapt.au
+      API_URL: https://uatretailadmin.posapt.au
       ALLOW_PRODUCT_MUTATIONS: "false"
       RUN_PRODUCT_LIFECYCLE: "false"
       USER_EMAIL: ${{ secrets.UAT_USER_EMAIL }}

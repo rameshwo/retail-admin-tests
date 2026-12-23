@@ -4,36 +4,35 @@ const { request } = require('@playwright/test');
 const API = process.env.API_URL || 'https://uatrposapi.posapt.au';
 
 (async () => {
-  const email = process.env.USER_EMAIL;
-  const password = process.env.USER_PASSWORD;
+  const { USER_EMAIL, USER_PASSWORD, DEVICE_TOKEN } = process.env;
 
-  if (!email || !password) {
+  if (!USER_EMAIL || !USER_PASSWORD) {
     throw new Error('USER_EMAIL or USER_PASSWORD missing from .env');
   }
 
-  const anonymous = await request.newContext({
+  console.log('API target:', API);
+
+  const anon = await request.newContext({
     baseURL: API,
     ignoreHTTPSErrors: true,
     timeout: 30000
   });
 
-  let authenticated;
+  let auth;
 
   try {
-    console.log('\n===== API LOGIN =====');
-
-    const login = await anonymous.post('/api/account/login', {
+    const login = await anon.post('/api/account/login', {
       data: {
-        email,
-        password,
-        deviceToken: process.env.DEVICE_TOKEN
+        email: USER_EMAIL,
+        password: USER_PASSWORD,
+        deviceToken: DEVICE_TOKEN
       }
     });
 
-    console.log('Login status:', login.status());
+    console.log('LOGIN STATUS:', login.status());
 
     if (!login.ok()) {
-      console.log('Login response:', (await login.text()).slice(0, 3000));
+      console.log('LOGIN BODY:', (await login.text()).slice(0, 2000));
       process.exitCode = 1;
       return;
     }
@@ -41,14 +40,9 @@ const API = process.env.API_URL || 'https://uatrposapi.posapt.au';
     const loginBody = await login.json();
     const token = loginBody?.login?.accessToken;
 
-    if (!token) {
-      console.log('Login response does not contain login.accessToken.');
-      console.log(JSON.stringify(loginBody, null, 2).slice(0, 3000));
-      process.exitCode = 1;
-      return;
-    }
+    if (!token) throw new Error('Login response has no access token.');
 
-    authenticated = await request.newContext({
+    auth = await request.newContext({
       baseURL: API,
       ignoreHTTPSErrors: true,
       timeout: 30000,
@@ -62,30 +56,27 @@ const API = process.env.API_URL || 'https://uatrposapi.posapt.au';
       '/api/device/register?page=1&pageSize=10',
       '/api/device/pos-device?page=1&pageSize=10',
       '/api/device/printer?page=1&pageSize=10',
-      '/api/form-data/device'
+      '/api/form-data/device',
+      '/api/device/pos-device?page=-1&pageSize=0'
     ];
 
-    console.log('\n===== AUTHENTICATED ENDPOINT DIAGNOSTICS =====');
-
     for (const endpoint of endpoints) {
-      console.log('\n----------------------------------------');
-      console.log('GET', endpoint);
+      console.log('\nGET', endpoint);
 
       try {
-        const response = await authenticated.get(endpoint);
-        const body = await response.text();
-
-        console.log('HTTP STATUS:', response.status());
-        console.log('CONTENT TYPE:', response.headers()['content-type'] || 'not provided');
-        console.log('RESPONSE BODY:');
-        console.log(body.slice(0, 5000) || '(empty response)');
+        const response = await auth.get(endpoint);
+        console.log('STATUS:', response.status());
+        console.log('CONTENT TYPE:', response.headers()['content-type'] || 'missing');
+        console.log('BODY:', (await response.text()).slice(0, 3000));
       } catch (error) {
         console.log('REQUEST ERROR:', error.message);
       }
     }
-
   } finally {
-    if (authenticated) await authenticated.dispose();
-    await anonymous.dispose();
+    if (auth) await auth.dispose();
+    await anon.dispose();
   }
-})();
+})().catch(error => {
+  console.error('DIAGNOSTIC ERROR:', error.message);
+  process.exitCode = 1;
+});

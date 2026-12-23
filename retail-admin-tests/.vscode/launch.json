@@ -1,0 +1,16 @@
+
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "POSAPT UAT - Google Chrome",
+      "url": "https://uatretailadmin.posapt.au/",
+      "webRoot": "${workspaceFolder}",
+      "runtimeArgs": [
+        "--start-maximized"
+      ]
+    }
+  ]
+}

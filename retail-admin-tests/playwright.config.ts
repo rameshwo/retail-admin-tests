@@ -42,11 +42,13 @@ export default defineConfig({
   },
 
   projects: [
+    // Authentication setup
     {
       name: 'setup',
       testMatch: /auth\.setup\.ts/,
     },
 
+    // API tests
     {
       name: 'api',
       testMatch: /(?:api|modules)\/.*\.spec\.ts/,
@@ -55,6 +57,7 @@ export default defineConfig({
       },
     },
 
+    // Authenticated API tests
     {
       name: 'api-auth',
       testMatch: /api-auth\/.*\.spec\.ts/,
@@ -64,6 +67,7 @@ export default defineConfig({
       },
     },
 
+    // Page tests
     {
       name: 'pages',
       testMatch: /pages\.spec\.ts/,
@@ -73,6 +77,7 @@ export default defineConfig({
       },
     },
 
+    // Desktop Google Chrome
     {
       name: 'desktop-chrome',
       use: {
@@ -83,6 +88,7 @@ export default defineConfig({
       ...ui,
     },
 
+    // Laptop
     {
       name: 'laptop',
       use: {
@@ -93,6 +99,7 @@ export default defineConfig({
       ...ui,
     },
 
+    // Tablet
     {
       name: 'tablet',
       use: {
@@ -102,6 +109,7 @@ export default defineConfig({
       ...ui,
     },
 
+    // Mobile
     {
       name: 'mobile',
       use: {
@@ -111,6 +119,7 @@ export default defineConfig({
       ...ui,
     },
 
+    // WebKit
     {
       name: 'webkit',
       use: {

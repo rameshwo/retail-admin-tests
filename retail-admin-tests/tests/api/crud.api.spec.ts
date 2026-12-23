@@ -70,11 +70,8 @@ for (const m of apiModules) {
       expect(body).toContain(firstVal);
     });
 
-    test('validation: empty body rejected (4xx)', async () => {
-      test.skip(missing, `${base} not found`);
-      const res = await s.ctx.post(base, { data: {} });
-      expect(res.status()).toBeGreaterThanOrEqual(400);
-      expect(res.status()).toBeLessThan(500);
+    test('validation: empty-body POST is disabled in read-only UAT', async () => {
+      test.skip(true, 'Safety policy: this suite never sends POST requests to business resources.');
     });
 
     test('get unknown id returns 404', async () => {
@@ -84,10 +81,8 @@ for (const m of apiModules) {
       expect([400, 404]).toContain(res.status());
     });
 
-    test('anonymous create is rejected', async () => {
-      test.skip(missing, `${base} not found`);
-      const res = await s.anon.post(base, { data: m.create });
-      expect([401, 403]).toContain(res.status());
+    test('anonymous create is disabled in read-only UAT', async () => {
+      test.skip(true, 'Safety policy: anonymous POST requests are also writes and are never sent.');
     });
 
     test('delete (DELETE)', async () => {

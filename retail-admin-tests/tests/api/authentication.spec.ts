@@ -1,7 +1,7 @@
-﻿import { test, expect, request } from '@playwright/test';
+import { test, expect, request } from '@playwright/test';
 
 const API_URL =
-  process.env.API_URL || 'https://uatrposapi.posapt.au';
+  process.env.API_URL || 'https://uatretailadmin.posapt.au';
 
 test('unauthenticated account request is rejected', async () => {
   const api = await request.newContext({

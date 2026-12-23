@@ -1,4 +1,4 @@
-import { APIRequestContext, request } from '@playwright/test';
+﻿import { APIRequestContext, request } from '@playwright/test';
 
 export const API = process.env.API_URL || 'https://uatrposapi.posapt.au';
 
@@ -89,3 +89,4 @@ export function decodeJwt(token: string): Record<string, any> {
 export function extractId(body: any): string | undefined {
   return body?.id ?? body?.data?.id ?? body?.result?.id ?? body?.value?.id;
 }
+

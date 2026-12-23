@@ -1,8 +1,8 @@
-﻿import { test, expect, request } from '@playwright/test';
+import { test, expect, request } from '@playwright/test';
 import fs from 'fs';
 
 const API_URL =
-  process.env.API_URL || 'https://uatrposapi.posapt.au';
+  process.env.API_URL || 'https://uatretailadmin.posapt.au';
 const STATE = '.auth/user.json';
 
 test('saved authentication state accesses permitted product API', async () => {

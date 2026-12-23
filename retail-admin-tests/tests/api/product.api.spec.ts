@@ -178,7 +178,8 @@ test.describe('GET /api/product/{id}', () => {
   });
 });
 
-test.describe('POST /api/product validation (no product fixture required)', () => {
+test.describe('POST /api/product validation (disabled in read-only UAT)', () => {
+  test.skip(true, 'Safety policy: validation POST probes are writes and are not sent to UAT.');
   test('empty payload is rejected and does not change the product count', async () => {
     const before = (await page(1, 1)).body.total;
     const res = await s.ctx.post('/api/product', { data: {} });

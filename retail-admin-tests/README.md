@@ -73,3 +73,12 @@ Playwright reports, JUnit XML, traces, screenshots, and videos are written under
 - UI login selectors may need adjustment to the current DOM.
 - Financial checks are reference arithmetic only; they do not submit live transactions.
 - Physical POS devices, payment flows, payroll exports, and printing require separate approved test setup.
+
+
+## Read-only UAT execution (updated)
+
+Run the consolidated Google Chrome suite with `npm run qa:chrome:all`. This performs the TypeScript check and then runs the configured `desktop-chrome` project; Playwright runs the `setup` dependency first.
+
+The suite is read-only. It must not submit forms, create/update/delete business records, or send anonymous write requests. `npm run api:crud` and `npm run test:crud` are intentionally disabled. Product lifecycle tests remain separately guarded and are not part of the standard QA command.
+
+The module route tests verify route accessibility, application rendering, JavaScript/page errors, server 5xx responses, and horizontal overflow. They do not claim to validate every field, business rule, or CRUD workflow. Expand those tests only after confirming the real UAT UI/API contract and while preserving the read-only policy.

@@ -1,10 +1,9 @@
-require('dotenv/config');
+﻿require('dotenv/config');
 const { spawnSync } = require('child_process');
 
 const mode = process.argv[2] || 'all';
 const apiFiles = [
   'tests/api/auth.api.spec.ts',
-  'tests/api/registration.api.spec.ts',
   'tests/api/discover.api.spec.ts',
   'tests/api/form-data.api.spec.ts',
   'tests/api/missing-detail.api.spec.ts',
@@ -27,7 +26,7 @@ const stages = {
   a11y: [['accessibility checks', 'node tools/preflight.js ui && npx playwright test tests/a11y.spec.ts --project=desktop-chrome']],
   gate: [['mutation safety gate', 'npx playwright test tests/api/mutation-gate.api.spec.ts --project=api']],
   auth: [
-    ['login and registration API validation', `node tools/preflight.js api && npx playwright test tests/api/auth.api.spec.ts tests/api/registration.api.spec.ts --project=api`],
+    ['login and registration API validation', `node tools/preflight.js api && npx playwright test tests/api/auth.api.spec.ts --project=api`],
     ['automatic browser login', 'node tools/preflight.js ui && npx playwright test --project=setup'],
   ],
   financial: [['financial reference arithmetic', 'npx playwright test tests/api/financial-invariants.api.spec.ts --project=api']],
@@ -52,3 +51,4 @@ for (const [name, command] of selected) {
 }
 console.log(failed ? '\nOne or more safe test stages failed. Review the Playwright report.' : '\nAll selected safe stages passed.');
 process.exit(failed ? 1 : 0);
+
