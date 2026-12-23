@@ -1,0 +1,10 @@
+﻿import { test, expect } from '@playwright/test';
+
+test.use({
+  storageState: '.auth/user.json'
+});
+
+test('open POSAPT product test entry page', async ({ page }) => {
+  await page.goto('https://uatretailadmin.posapt.au/login');
+  await expect(page).toHaveURL(/posapt\.au/);
+});
