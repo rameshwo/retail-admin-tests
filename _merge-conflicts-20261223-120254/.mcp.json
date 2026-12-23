@@ -1,0 +1,14 @@
+﻿{
+  "mcpServers": {
+    "playwright-extension": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--extension"
+      ],
+      "tools": ["*"]
+    }
+  }
+}
