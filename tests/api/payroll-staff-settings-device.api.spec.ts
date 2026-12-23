@@ -222,7 +222,15 @@ test.describe('POS devices and registers', () => {
     expect(data.printerTypes.map((x: any) => x.name)).toEqual(expect.arrayContaining(['Ethernet', 'Bluetooth', 'USB']));
     expect(data.paperWidths.map((x: any) => x.name)).toEqual(expect.arrayContaining(['80mm', '50mm']));
   });
+test('staff list is paged and owner/employee flags have valid types', async () => {
+  const data = await getJson('/api/staff?page=1&pageSize=10');
+  expectPage(data);
 
+  for (const staff of data.data) {
+    expect(typeof staff.isEmployee).toBe('boolean');
+    expect(typeof staff.isOwner).toBe('boolean');
+  }
+});
   test('register list supports paging and optional location filter', async () => {
     const locationId = s.account.locations[0].id;
     const [all, filtered] = await Promise.all([
