@@ -1,13 +1,13 @@
-﻿{
-  "servers": {
-    "playwright": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "--yes",
-        "@playwright/mcp@latest",
-        "--extension"
-      ]
-    }
-  }
+{
+    "servers":  {
+                    "playwright":  {
+                                       "type":  "stdio",
+                                       "command":  "npx",
+                                       "args":  [
+                                                    "-y",
+                                                    "@playwright/mcp@latest",
+                                                    "--extension"
+                                                ]
+                                   }
+                }
 }
