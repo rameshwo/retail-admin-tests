@@ -1,6 +1,8 @@
 ﻿{
     "mcpServers":  {
                        "playwright":  {
+                                          "type":  "stdio",
+                                          "command":  "npx",
                                           "args":  [
                                                        "-y",
                                                        "@playwright/mcp@latest",
@@ -8,7 +10,9 @@
                                                        "--session-name",
                                                        "POSAPT-UAT-TESTING"
                                                    ],
-                                          "command":  "npx"
+                                          "tools":  [
+                                                        "*"
+                                                    ]
                                       }
                    }
 }
