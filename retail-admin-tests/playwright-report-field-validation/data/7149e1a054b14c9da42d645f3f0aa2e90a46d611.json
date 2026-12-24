@@ -1,0 +1,557 @@
+{
+  "module": "Integrations",
+  "path": "/integrations",
+  "finalUrl": "https://uatretailadmin.posapt.au/integrations",
+  "pageTitle": "POSApt Retail",
+  "status": "INVENTORY_CAPTURED",
+  "timestamp": "2026-12-24T12:24:19.596Z",
+  "fields": [
+    {
+      "index": 0,
+      "tag": "select",
+      "type": "select",
+      "label": "Working at",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r1:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All my stores",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Sydney",
+          "value": "e07de418-f827-42ce-a465-d2d0458348b5",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Melbourn",
+          "value": "7b679ca5-efdf-4d83-999d-9f4d5f92da8c",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 1,
+      "tag": "input",
+      "type": "text",
+      "label": "",
+      "ariaLabel": "Search integrations",
+      "placeholder": "Search integrations",
+      "name": "",
+      "id": "",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    }
+  ],
+  "forms": [],
+  "buttons": [
+    {
+      "text": "i",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Lists and new documents start at this store. Choose All my stores to see everything."
+    },
+    {
+      "text": "SMShukla Marts and Grocery Stores",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Logout"
+    },
+    {
+      "text": "All",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Payments",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Printers & labels",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Accounting & ERP",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Sales channels",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Delivery & fulfilment",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "AI commerce",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "MX51In-store card terminals through the MX51 Spice adapter.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "LinklyLinkly Cloud or on-premise terminals paired to each register.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "WindcaveIn-store, unattended and cloud terminal payments.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "myPOSCard terminals with merchant account reconciliation.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "StripeOnline checkout with cards and wallets.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Electronic shelf labelsPair shelf labels to SKUs and push price changes to the shelf.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Weighing scalesGrocery and convenience scales with tare and stable-weight checks.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "DYMODYMO barcode and label printers as the default label printer.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "XeroDaily sales, tax, payments and account invoices.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "MYOBJournals, receivables and reconciliation.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "QuickBooksDaily sales and payment settlements.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Microsoft Dynamics 365Business Central finance across several companies.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "NetSuiteEnterprise inventory and consolidation.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "SAP Business OneProducts, pricing and financial data.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "ShopifyComing soonSell your POSApt catalogue on a Shopify store.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Amazon MarketplaceComing soonListings and offers with FBA or merchant fulfilment.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Facebook & Instagram ShopsComing soonA Meta catalogue for social discovery and orders.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "eBayComing soonListings, stock and orders on eBay.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Google Merchant CenterComing soonFree listings, Shopping ads and local inventory.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "TikTok ShopComing soonA social catalogue with creators and orders.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "EtsyComing soonHandmade and jewellery listings with stock.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Uber DirectComing soonOn-demand couriers with live tracking.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Uber EatsComing soonYour store catalogue and orders on the Uber Eats marketplace.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "DoorDash DriveComing soonLocal delivery on demand.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Australia PostComing soonRates, labels, manifests and tracking.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "ChatGPTComing soonProduct feeds and checkout through the Agentic Commerce Protocol.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Google Gemini & AI ModeComing soonAgent-ready discovery and checkout through Google UCP.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Microsoft CopilotComing soonAn agent-readable catalogue with secure checkout.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "AI commerce gatewayComing soonOne product, price, stock and checkout layer for every agent.",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    }
+  ],
+  "validationMessages": [],
+  "network": [
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-yHaKre9K.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-JQ18n6ht.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-DQTmSzko.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/ListToolbar-CA2OkPD2.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/PageHeading-C58wHJ8S.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/Tabs-Dc9MryaC.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/posapt-logo.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/account/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/mx51.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/linkly.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/windcave.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/mypos.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/stripe.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/esl.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/scales.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/dymo.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/xero.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/myob.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/quickbooks.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/dynamics.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/netsuite.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/sap.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/shopify.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/amazon.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/meta.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/ebay.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/google-merchant.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/tiktok-shop.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/etsy.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/uber-direct.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/uber-eats.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/doordash.svg",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/australia-post.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/chatgpt.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/gemini.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/integrations/copilot.svg",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedWrites": [],
+  "notTested": [
+    "Valid input submission",
+    "Invalid input submission",
+    "Empty field submission",
+    "Duplicate-value submission",
+    "Minimum and maximum boundary submission",
+    "Character limit submission",
+    "Numeric and decimal submission",
+    "Special-character submission",
+    "Date and time submission",
+    "Dropdown interaction",
+    "Toggle and checkbox interaction",
+    "File upload validation",
+    "Dynamic field submission",
+    "Save and update",
+    "Persistence after refresh",
+    "Persistence after navigation",
+    "Server-side validation",
+    "CRUD and cleanup"
+  ]
+}

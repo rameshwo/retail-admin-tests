@@ -1,0 +1,626 @@
+{
+  "module": "Sales",
+  "path": "/sales",
+  "finalUrl": "https://uatretailadmin.posapt.au/sales",
+  "pageTitle": "POSApt Retail",
+  "status": "INVENTORY_CAPTURED",
+  "timestamp": "2026-12-24T12:22:44.408Z",
+  "fields": [
+    {
+      "index": 0,
+      "tag": "select",
+      "type": "select",
+      "label": "Working at",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r1:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All my stores",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Sydney",
+          "value": "e07de418-f827-42ce-a465-d2d0458348b5",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Melbourn",
+          "value": "7b679ca5-efdf-4d83-999d-9f4d5f92da8c",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 1,
+      "tag": "input",
+      "type": "text",
+      "label": "",
+      "ariaLabel": "Search by sale number, customer, SKU, barcode or item",
+      "placeholder": "Search by sale number, customer, SKU, barcode or item",
+      "name": "",
+      "id": "",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 2,
+      "tag": "select",
+      "type": "select",
+      "label": "Period",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r2:",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "Select period",
+          "value": "",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Today",
+          "value": "today",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Yesterday",
+          "value": "yesterday",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Last 7 days",
+          "value": "week",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "This month",
+          "value": "month",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Last month",
+          "value": "last_month",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Custom dates",
+          "value": "custom",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 3,
+      "tag": "select",
+      "type": "select",
+      "label": "Show",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r3:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "Everything",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Sales",
+          "value": "sale",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Refunds",
+          "value": "refund",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Voids",
+          "value": "void",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Voided sales",
+          "value": "voided",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 4,
+      "tag": "select",
+      "type": "select",
+      "label": "Location",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r4:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All locations",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Melbourn",
+          "value": "7b679ca5-efdf-4d83-999d-9f4d5f92da8c",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Sydney",
+          "value": "e07de418-f827-42ce-a465-d2d0458348b5",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 5,
+      "tag": "select",
+      "type": "select",
+      "label": "Register",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r5:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All registers",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Reg 1",
+          "value": "be30b886-d389-4fc1-bba3-260331598277",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 6,
+      "tag": "select",
+      "type": "select",
+      "label": "Staff",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r6:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All staff",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Shukla Marts and Grocery Stores",
+          "value": "e2b1b38e-cbb9-40f3-a0ac-fb24baa1661b",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 7,
+      "tag": "select",
+      "type": "select",
+      "label": "Payment method",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r7:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All methods",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    }
+  ],
+  "forms": [],
+  "buttons": [
+    {
+      "text": "i",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Lists and new documents start at this store. Choose All my stores to see everything."
+    },
+    {
+      "text": "SMShukla Marts and Grocery Stores",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Logout"
+    },
+    {
+      "text": "Export",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Sale",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Date",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Total",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    }
+  ],
+  "validationMessages": [],
+  "network": [
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/sales",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-yHaKre9K.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-JQ18n6ht.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-CBE6hdzX.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/DocumentFilterRow-qrC8jDys.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/ListToolbar-CA2OkPD2.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/SortHeader-D0NeLdfi.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/PageHeading-C58wHJ8S.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/saleApi-Dgdyc8Ie.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/download-Ag8aHZZS.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/model-BWtkBbSu.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/model-B6DXNWMk.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/posapt-logo.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/account/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/sale?page=1&pageSize=10&dateFrom=2026-12-24&dateTo=2026-12-24",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/form-data/sale",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedWrites": [],
+  "notTested": [
+    "Valid input submission",
+    "Invalid input submission",
+    "Empty field submission",
+    "Duplicate-value submission",
+    "Minimum and maximum boundary submission",
+    "Character limit submission",
+    "Numeric and decimal submission",
+    "Special-character submission",
+    "Date and time submission",
+    "Dropdown interaction",
+    "Toggle and checkbox interaction",
+    "File upload validation",
+    "Dynamic field submission",
+    "Save and update",
+    "Persistence after refresh",
+    "Persistence after navigation",
+    "Server-side validation",
+    "CRUD and cleanup"
+  ]
+}

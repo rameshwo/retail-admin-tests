@@ -1,0 +1,770 @@
+{
+  "module": "Head office",
+  "path": "/head-office",
+  "finalUrl": "https://uatretailadmin.posapt.au/head-office",
+  "pageTitle": "POSApt Retail",
+  "status": "INVENTORY_CAPTURED",
+  "timestamp": "2026-12-24T12:23:54.250Z",
+  "fields": [
+    {
+      "index": 0,
+      "tag": "select",
+      "type": "select",
+      "label": "Working at",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r1:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All my stores",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Sydney",
+          "value": "e07de418-f827-42ce-a465-d2d0458348b5",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Melbourn",
+          "value": "7b679ca5-efdf-4d83-999d-9f4d5f92da8c",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 1,
+      "tag": "input",
+      "type": "text",
+      "label": "Business name",
+      "ariaLabel": "",
+      "placeholder": "Legal business name",
+      "name": "",
+      "id": ":r2:",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": 200,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "Shukla Marts and Grocery Stores",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": 0,
+      "options": [],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 2,
+      "tag": "input",
+      "type": "text",
+      "label": "Trading name",
+      "ariaLabel": "",
+      "placeholder": "Trading name",
+      "name": "",
+      "id": ":r3:",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": 200,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "Shukla Marts and Grocery Stores",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": 0,
+      "options": [],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 3,
+      "tag": "input",
+      "type": "text",
+      "label": "ABN",
+      "ariaLabel": "",
+      "placeholder": "ABN",
+      "name": "",
+      "id": ":r4:",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": 50,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "43212345611",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": 0,
+      "options": [],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 4,
+      "tag": "input",
+      "type": "tel",
+      "label": "Business phone",
+      "ariaLabel": "",
+      "placeholder": "Phone",
+      "name": "",
+      "id": ":r5:",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": 30,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "432123456",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": 0,
+      "options": [],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 5,
+      "tag": "select",
+      "type": "select",
+      "label": "Country",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r6:",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": 0,
+      "options": [
+        {
+          "label": "Select a country",
+          "value": "",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Australia",
+          "value": "b2000001-0000-4000-8000-000000000001",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "United Kingdom",
+          "value": "b2000001-0000-4000-8000-000000000002",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "New Zealand",
+          "value": "b2000001-0000-4000-8000-000000000003",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Canada",
+          "value": "b2000001-0000-4000-8000-000000000004",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Singapore",
+          "value": "b2000001-0000-4000-8000-000000000005",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Euro area",
+          "value": "b2000001-0000-4000-8000-000000000006",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 6,
+      "tag": "select",
+      "type": "select",
+      "label": "Number of locations",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r7:",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": 0,
+      "options": [
+        {
+          "label": "Select the number of locations",
+          "value": "",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "One location",
+          "value": "c3000001-0000-4000-8000-000000000001",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "1–5 locations",
+          "value": "c3000001-0000-4000-8000-000000000002",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "6–50 locations",
+          "value": "c3000001-0000-4000-8000-000000000003",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "50+ locations / enterprise",
+          "value": "c3000001-0000-4000-8000-000000000004",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 7,
+      "tag": "select",
+      "type": "select",
+      "label": "Industry",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r8:",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": 0,
+      "options": [
+        {
+          "label": "Select an industry",
+          "value": "",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "General Retail",
+          "value": "a1000001-0000-4000-8000-000000000001",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Grocery & Supermarket",
+          "value": "a1000001-0000-4000-8000-000000000002",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Convenience Store",
+          "value": "a1000001-0000-4000-8000-00000000000f",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Fashion & Footwear",
+          "value": "a1000001-0000-4000-8000-000000000003",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Jewellery",
+          "value": "a1000001-0000-4000-8000-000000000004",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Hardware & Trade",
+          "value": "a1000001-0000-4000-8000-000000000005",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Furniture & Home Improvement",
+          "value": "a1000001-0000-4000-8000-000000000006",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Electronics & Mobile",
+          "value": "a1000001-0000-4000-8000-000000000007",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Automotive Parts",
+          "value": "a1000001-0000-4000-8000-000000000008",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Liquor",
+          "value": "a1000001-0000-4000-8000-000000000009",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Pharmacy",
+          "value": "a1000001-0000-4000-8000-00000000000a",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Pet & Bulk Retail",
+          "value": "a1000001-0000-4000-8000-00000000000b",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Second-hand & Consignment",
+          "value": "a1000001-0000-4000-8000-00000000000c",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Flowers & Florist",
+          "value": "a1000001-0000-4000-8000-00000000000d",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Rental & Hire",
+          "value": "a1000001-0000-4000-8000-00000000000e",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    }
+  ],
+  "forms": [
+    {
+      "index": 0,
+      "method": "get",
+      "action": "https://uatretailadmin.posapt.au/head-office",
+      "fieldCount": 7
+    }
+  ],
+  "buttons": [
+    {
+      "text": "i",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Lists and new documents start at this store. Choose All my stores to see everything."
+    },
+    {
+      "text": "SMShukla Marts and Grocery Stores",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Logout"
+    },
+    {
+      "text": "Business",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Locations",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Companies",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Franchisees",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Store groups",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Price books",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Distribution",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Save",
+      "type": "submit",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "i",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "The name customers see, if it differs from the legal name."
+    },
+    {
+      "text": "i",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Sets the business number rules."
+    },
+    {
+      "text": "i",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Decides which product fields and workflows the business uses."
+    }
+  ],
+  "validationMessages": [],
+  "network": [
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/head-office",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-yHaKre9K.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-JQ18n6ht.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-BxUtrdRA.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/PageHeading-C58wHJ8S.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/Tabs-Dc9MryaC.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/ListToolbar-CA2OkPD2.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/RowActions-CjqZ5md3.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/SortHeader-D0NeLdfi.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/ConfirmDialog-Cx_Q8DtS.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/StatusBadge-DnSt8Ike.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/companyApi-CLkF3h4P.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/model-Bq6A2l48.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/Switch-D44SIhfC.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/CheckboxField-Bg3Icsjs.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/bits-BnbXgAAR.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/productApi-DNatS3uE.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/MetricCard-Cact6NmK.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/franchiseeApi-CnVjNp8B.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/locationApi-B46ylr1F.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/priceBookApi-CTmwaSMQ.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/locationGroupApi-6BKPHFCA.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/posapt-logo.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/account/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/form-data/business",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/business",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedWrites": [],
+  "notTested": [
+    "Valid input submission",
+    "Invalid input submission",
+    "Empty field submission",
+    "Duplicate-value submission",
+    "Minimum and maximum boundary submission",
+    "Character limit submission",
+    "Numeric and decimal submission",
+    "Special-character submission",
+    "Date and time submission",
+    "Dropdown interaction",
+    "Toggle and checkbox interaction",
+    "File upload validation",
+    "Dynamic field submission",
+    "Save and update",
+    "Persistence after refresh",
+    "Persistence after navigation",
+    "Server-side validation",
+    "CRUD and cleanup"
+  ]
+}

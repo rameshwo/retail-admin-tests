@@ -1,0 +1,401 @@
+{
+  "module": "Staff",
+  "path": "/staffs",
+  "finalUrl": "https://uatretailadmin.posapt.au/staffs",
+  "pageTitle": "POSApt Retail",
+  "status": "INVENTORY_CAPTURED",
+  "timestamp": "2026-12-24T12:24:08.816Z",
+  "fields": [
+    {
+      "index": 0,
+      "tag": "select",
+      "type": "select",
+      "label": "Working at",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r1:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All my stores",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Sydney",
+          "value": "e07de418-f827-42ce-a465-d2d0458348b5",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Melbourn",
+          "value": "7b679ca5-efdf-4d83-999d-9f4d5f92da8c",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 1,
+      "tag": "input",
+      "type": "text",
+      "label": "",
+      "ariaLabel": "Search staff",
+      "placeholder": "Search staff",
+      "name": "",
+      "id": "",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 2,
+      "tag": "select",
+      "type": "select",
+      "label": "Status",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": ":r2:",
+      "valuePresent": false,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "All statuses",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "Active",
+          "value": "true",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "Inactive",
+          "value": "false",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    },
+    {
+      "index": 3,
+      "tag": "select",
+      "type": "select",
+      "label": "Rows per page\n10\n25\n50\n100",
+      "ariaLabel": "",
+      "placeholder": "",
+      "name": "",
+      "id": "",
+      "valuePresent": true,
+      "required": false,
+      "disabled": false,
+      "readOnly": false,
+      "checked": null,
+      "min": null,
+      "max": null,
+      "step": null,
+      "minLength": null,
+      "maxLength": null,
+      "pattern": null,
+      "accept": null,
+      "multiple": false,
+      "defaultValue": "",
+      "autocomplete": "",
+      "inputMode": "",
+      "formIndex": -1,
+      "options": [
+        {
+          "label": "10",
+          "value": "10",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "label": "25",
+          "value": "25",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "50",
+          "value": "50",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "label": "100",
+          "value": "100",
+          "selected": false,
+          "disabled": false
+        }
+      ],
+      "nativeValidity": {
+        "valid": true,
+        "valueMissing": false,
+        "typeMismatch": false,
+        "patternMismatch": false,
+        "tooShort": false,
+        "tooLong": false,
+        "rangeUnderflow": false,
+        "rangeOverflow": false,
+        "stepMismatch": false,
+        "badInput": false
+      }
+    }
+  ],
+  "forms": [],
+  "buttons": [
+    {
+      "text": "i",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Lists and new documents start at this store. Choose All my stores to see everything."
+    },
+    {
+      "text": "SMShukla Marts and Grocery Stores",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Logout"
+    },
+    {
+      "text": "Staff",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Roles",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Add staff",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Name↑",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "Email",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": ""
+    },
+    {
+      "text": "",
+      "type": "button",
+      "disabled": false,
+      "ariaLabel": "Edit"
+    }
+  ],
+  "validationMessages": [],
+  "network": [
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/staffs",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-yHaKre9K.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-JQ18n6ht.css",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/index-DcHZLVnS.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/PageHeading-C58wHJ8S.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/Tabs-Dc9MryaC.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/ListToolbar-CA2OkPD2.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/RowActions-CjqZ5md3.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/SortHeader-D0NeLdfi.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/ConfirmDialog-Cx_Q8DtS.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/StatusBadge-DnSt8Ike.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/roleApi-BDE6xj6d.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/model-G72HDdXL.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/assets/staffApi-BPjLh7Q5.js",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatretailadmin.posapt.au/posapt-logo.png",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/account/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "url": "https://uatrposapi.posapt.au/api/staff?page=1&pageSize=10",
+      "status": 200
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [],
+  "blockedWrites": [],
+  "notTested": [
+    "Valid input submission",
+    "Invalid input submission",
+    "Empty field submission",
+    "Duplicate-value submission",
+    "Minimum and maximum boundary submission",
+    "Character limit submission",
+    "Numeric and decimal submission",
+    "Special-character submission",
+    "Date and time submission",
+    "Dropdown interaction",
+    "Toggle and checkbox interaction",
+    "File upload validation",
+    "Dynamic field submission",
+    "Save and update",
+    "Persistence after refresh",
+    "Persistence after navigation",
+    "Server-side validation",
+    "CRUD and cleanup"
+  ]
+}
