@@ -1,8 +1,11 @@
 ﻿import { test, expect } from '@playwright/test';
 import { modules } from './modules.config';
 
-// Include Migration if it is not already in modules.config.
-const responsiveModules = [...modules];
+const responsiveModules: Array<{ name: string; path: string }> =
+  modules.map(module => ({
+    name: module.name,
+    path: module.path
+  }));
 
 if (!responsiveModules.some(module =>
   module.path.replace(/\/+$/, '') === '/migration'
@@ -21,7 +24,6 @@ for (const module of responsiveModules) {
     const blockedWrites: string[] = [];
     const pageErrors: string[] = [];
 
-    // Block non-read-only browser HTTP requests.
     await context.route('**/*', async route => {
       const request = route.request();
       const method = request.method().toUpperCase();
@@ -50,17 +52,14 @@ for (const module of responsiveModules) {
       timeout: 60000
     });
 
-    // Do not attempt login if the saved session has expired.
     expect(
       page.url(),
       `${module.name}: authentication required; no login attempted`
     ).not.toMatch(/\/login(?:[/?#]|$)/i);
 
     await expect(page.locator('body')).toBeVisible();
-
     await page.waitForTimeout(1200);
 
-    // Allow visible images to finish decoding where possible.
     await page.locator('img:visible').evaluateAll(async images => {
       await Promise.all(
         images.map(image =>
@@ -71,7 +70,6 @@ for (const module of responsiveModules) {
       );
     });
 
-    // Measure layout and image loading in the current viewport.
     const layout = await page.evaluate(() => {
       const images = Array.from(document.images);
 
@@ -118,19 +116,16 @@ for (const module of responsiveModules) {
       `[RESPONSIVE AUDIT] ${module.name}: ${JSON.stringify(layout)}`
     );
 
-    // No horizontal page overflow.
     expect(
       layout.horizontalOverflow,
       `${module.name}: horizontal overflow`
     ).toBeLessThanOrEqual(1);
 
-    // Fail only for broken images visible in the current viewport.
     expect(
       layout.brokenImages,
       `${module.name}: visible broken or unloaded images`
     ).toEqual([]);
 
-    // Capture the current viewport.
     await page.screenshot({
       path: testInfo.outputPath('responsive.png'),
       fullPage: false,
@@ -138,7 +133,6 @@ for (const module of responsiveModules) {
       timeout: 20000
     });
 
-    // Any attempted non-read-only HTTP request is a test failure.
     expect(
       blockedWrites,
       `${module.name}: blocked non-read-only requests`

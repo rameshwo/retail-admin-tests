@@ -18,7 +18,6 @@ const common = {
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/readonly-responsive-audit.spec.ts',
-
   timeout: 60000,
   globalTimeout: 30 * 60 * 1000,
   workers: 1,
