@@ -1,4 +1,4 @@
-﻿---
+---
 name: POSAPT Playwright UAT
 description: Read-only POSAPT UAT testing using the existing Chrome tab through Playwright MCP Extension.
 tools: ["*"]
