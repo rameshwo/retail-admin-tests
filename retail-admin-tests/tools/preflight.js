@@ -17,7 +17,7 @@ async function probe(name, url) {
 (async () => {
   const target = process.argv[2];
   if (target === 'api' || target === 'all')
-    await probe('UAT API', `${process.env.API_URL || 'https://uatrposapi.posapt.au'}/api/form-data/product`);
+    await probe('UAT API', `${process.env.API_URL || 'https://uatretailadmin.posapt.au'}/api/form-data/product`);
   if (target === 'ui' || target === 'all')
     await probe('UAT admin', `${process.env.BASE_URL || 'https://uatretailadmin.posapt.au'}/login`);
   if (!['api', 'ui', 'all'].includes(target)) {

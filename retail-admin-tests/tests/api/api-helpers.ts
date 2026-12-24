@@ -1,6 +1,6 @@
-﻿import { APIRequestContext, request } from '@playwright/test';
+import { APIRequestContext, request } from '@playwright/test';
 
-export const API = process.env.API_URL || 'https://uatrposapi.posapt.au';
+export const API = process.env.API_URL || 'https://uatretailadmin.posapt.au';
 
 export function creds() {
   const email = process.env.USER_EMAIL;

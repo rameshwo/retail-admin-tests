@@ -1,12 +1,14 @@
 ﻿import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
 
+const baseURL =
+  process.env.BASE_URL || 'https://uatretailadmin.posapt.au';
+
 export default defineConfig({
   testDir: './tests',
-  testMatch: '**/readonly-module-audit.spec.ts',
-
-  timeout: 60000,
-  globalTimeout: 20 * 60 * 1000,
+  testMatch: '**/field-validation.spec.ts',
+  timeout: 90000,
+  globalTimeout: 60 * 60 * 1000,
   workers: 1,
   fullyParallel: false,
   retries: 0,
@@ -15,30 +17,30 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['html', {
-      outputFolder: 'playwright-report-readonly',
+      outputFolder: 'playwright-report-field-validation',
       open: 'never'
     }]
   ],
 
-  outputDir: 'test-results/readonly-run',
+  outputDir: 'test-results/field-validation-run',
 
   use: {
     ...devices['Desktop Chrome'],
+    browserName: 'chromium',
     channel: 'chrome',
-    baseURL: process.env.BASE_URL || 'https://uatretailadmin.posapt.au',
+    baseURL,
     storageState: '.auth/user.json',
     ignoreHTTPSErrors: true,
     serviceWorkers: 'block',
     actionTimeout: 15000,
     navigationTimeout: 30000,
     screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
     trace: 'retain-on-failure',
-    video: 'retain-on-failure'
+    viewport: { width: 1440, height: 900 }
   },
 
   projects: [
-    {
-      name: 'readonly-chrome'
-    }
+    { name: 'field-validation-chrome' }
   ]
 });

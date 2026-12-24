@@ -1,4 +1,4 @@
-﻿
+
 import { defineConfig, devices } from '@playwright/test';
 import 'dotenv/config';
 
@@ -53,7 +53,7 @@ export default defineConfig({
       name: 'api',
       testMatch: /(?:api|modules)\/.*\.spec\.ts/,
       use: {
-        baseURL: process.env.API_URL || 'https://uatrposapi.posapt.au',
+        baseURL: process.env.API_URL || 'https://uatretailadmin.posapt.au',
       },
     },
 
@@ -63,7 +63,7 @@ export default defineConfig({
       testMatch: /api-auth\/.*\.spec\.ts/,
       dependencies: ['setup'],
       use: {
-        baseURL: process.env.API_URL || 'https://uatrposapi.posapt.au',
+        baseURL: process.env.API_URL || 'https://uatretailadmin.posapt.au',
       },
     },
 

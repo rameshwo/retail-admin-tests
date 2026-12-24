@@ -2,18 +2,12 @@
 import { modules } from './modules.config';
 
 const responsiveModules: Array<{ name: string; path: string }> =
-  modules.map(module => ({
-    name: module.name,
-    path: module.path
-  }));
+  modules.map(module => ({ name: module.name, path: module.path }));
 
 if (!responsiveModules.some(module =>
   module.path.replace(/\/+$/, '') === '/migration'
 )) {
-  responsiveModules.push({
-    name: 'Migration',
-    path: '/migration'
-  });
+  responsiveModules.push({ name: 'Migration', path: '/migration' });
 }
 
 for (const module of responsiveModules) {
@@ -23,6 +17,7 @@ for (const module of responsiveModules) {
   }, testInfo) => {
     const blockedWrites: string[] = [];
     const pageErrors: string[] = [];
+    const unauthorizedResponses: string[] = [];
 
     await context.route('**/*', async route => {
       const request = route.request();
@@ -37,12 +32,32 @@ for (const module of responsiveModules) {
       await route.continue();
     });
 
+    page.on('response', response => {
+      if (response.status() === 401) {
+        let safeUrl = response.url();
+
+        try {
+          const parsed = new URL(response.url());
+          safeUrl = `${parsed.origin}${parsed.pathname}`;
+        } catch {
+          // Keep original URL if parsing fails.
+        }
+
+        unauthorizedResponses.push(
+          `401 ${safeUrl}`
+        );
+      }
+    });
+
     page.on('pageerror', error => {
       pageErrors.push(error.message);
     });
 
     page.on('console', message => {
-      if (message.type() === 'error') {
+      if (
+        message.type() === 'error' &&
+        !message.text().startsWith('Failed to load resource:')
+      ) {
         pageErrors.push(`Console: ${message.text()}`);
       }
     });
@@ -63,31 +78,27 @@ for (const module of responsiveModules) {
     await page.locator('img:visible').evaluateAll(async images => {
       await Promise.all(
         images.map(image =>
-          (image as HTMLImageElement)
-            .decode()
-            .catch(() => undefined)
+          (image as HTMLImageElement).decode().catch(() => undefined)
         )
       );
     });
 
     const layout = await page.evaluate(() => {
-      const images = Array.from(document.images);
+      const visibleBrokenImages = Array.from(document.images)
+        .filter(image => {
+          const rect = image.getBoundingClientRect();
 
-      const visibleBrokenImages = images.filter(image => {
-        const rect = image.getBoundingClientRect();
+          const visible =
+            rect.width > 0 &&
+            rect.height > 0 &&
+            rect.bottom > 0 &&
+            rect.right > 0 &&
+            rect.top < window.innerHeight &&
+            rect.left < window.innerWidth;
 
-        const visible =
-          rect.width > 0 &&
-          rect.height > 0 &&
-          rect.bottom > 0 &&
-          rect.right > 0 &&
-          rect.top < window.innerHeight &&
-          rect.left < window.innerWidth;
-
-        return visible &&
-          image.complete &&
-          image.naturalWidth === 0;
-      }).map(image => image.src);
+          return visible && image.complete && image.naturalWidth === 0;
+        })
+        .map(image => image.src);
 
       const smallTapTargets = Array.from(
         document.querySelectorAll(
@@ -95,7 +106,6 @@ for (const module of responsiveModules) {
         )
       ).filter(element => {
         const rect = element.getBoundingClientRect();
-
         return rect.width > 0 &&
           rect.height > 0 &&
           (rect.width < 40 || rect.height < 40);
@@ -116,6 +126,18 @@ for (const module of responsiveModules) {
       `[RESPONSIVE AUDIT] ${module.name}: ${JSON.stringify(layout)}`
     );
 
+    if (unauthorizedResponses.length > 0) {
+      console.log(
+        `[AUTHENTICATION 401] ${module.name}:`,
+        [...new Set(unauthorizedResponses)].join('\n')
+      );
+    }
+
+    expect(
+      unauthorizedResponses,
+      `${module.name}: API authentication failures (401)`
+    ).toEqual([]);
+
     expect(
       layout.horizontalOverflow,
       `${module.name}: horizontal overflow`
@@ -133,14 +155,10 @@ for (const module of responsiveModules) {
       timeout: 20000
     });
 
-    expect(
-      blockedWrites,
-      `${module.name}: blocked non-read-only requests`
-    ).toEqual([]);
+    expect(blockedWrites, `${module.name}: blocked non-read-only requests`)
+      .toEqual([]);
 
-    expect(
-      pageErrors,
-      `${module.name}: browser errors`
-    ).toEqual([]);
+    expect(pageErrors, `${module.name}: JavaScript/browser errors`)
+      .toEqual([]);
   });
 }

@@ -1,7 +1,7 @@
-﻿require('dotenv/config');
+require('dotenv/config');
 const { request } = require('@playwright/test');
 
-const API = process.env.API_URL || 'https://uatrposapi.posapt.au';
+const API = process.env.API_URL || 'https://uatretailadmin.posapt.au';
 
 (async () => {
   const { USER_EMAIL, USER_PASSWORD, DEVICE_TOKEN } = process.env;

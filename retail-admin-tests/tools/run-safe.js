@@ -1,11 +1,11 @@
-﻿const { spawnSync } = require('child_process');
+const { spawnSync } = require('child_process');
 
 const mode = process.argv[2] || 'all';
 
 const env = {
   ...process.env,
   BASE_URL: process.env.BASE_URL || 'https://uatretailadmin.posapt.au',
-  API_URL: process.env.API_URL || 'https://uatrposapi.posapt.au',
+  API_URL: process.env.API_URL || 'https://uatretailadmin.posapt.au',
   ALLOW_PRODUCT_MUTATIONS: 'false',
   RUN_PRODUCT_LIFECYCLE: 'false',
 };
