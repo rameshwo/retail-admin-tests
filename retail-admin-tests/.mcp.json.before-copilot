@@ -1,0 +1,19 @@
+﻿{
+    "mcpServers": {
+        "playwright": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "-y",
+                "@playwright/mcp@latest",
+                "--extension",
+                "--session-name",
+                "POSAPT-UAT-TESTING"
+            ],
+            "tools": [
+                "*"
+            ]
+        }
+
+                   }
+}
